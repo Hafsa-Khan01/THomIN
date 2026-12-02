@@ -29,6 +29,87 @@ footer{background:#f4f3ed;padding:48px 0 22px}.footer-top{display:grid;grid-temp
 .modal{display:none;position:fixed;inset:0;z-index:30;background:#17221dc7;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-card{width:min(520px,100%);background:white;padding:30px;position:relative;max-height:90vh;overflow:auto}.modal-close{position:absolute;right:18px;top:14px;border:0;background:none;font-size:23px;cursor:pointer}.modal-card h2{font:500 30px var(--serif);margin:0 30px 8px 0}.modal-card p{font-size:11px;color:#788077;line-height:1.7}.modal-form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.modal-form .wide{grid-column:1/-1}.modal-form button{background:var(--green);color:white;border:0;padding:14px;cursor:pointer;font-size:11px;font-weight:700}.toast{position:fixed;z-index:40;bottom:24px;left:50%;transform:translate(-50%,20px);background:#233f31;color:white;padding:14px 20px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 10px 30px #0002}.toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.navlinks{gap:18px}.navlinks a{font-size:11px}.search-fields{grid-template-columns:1fr 1fr}.search-btn{width:100%}.category-grid{grid-template-columns:repeat(2,1fr)}.listing-grid{grid-template-columns:repeat(2,1fr)}.areas{grid-template-columns:repeat(2,1fr)}.about{gap:40px}.footer-top{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.container{width:calc(100% - 36px)}.topline{font-size:8px;letter-spacing:1px}.topline span{margin:0 4px}header{height:68px}.logo{font-size:26px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:19px}.navlinks.open{display:flex}.menu{display:block}.navright .outline{display:none}.navright .solid{padding:10px 13px;font-size:10px}.hero{height:680px;min-height:0}.hero-img{object-position:60% center}.hero:after{background:linear-gradient(90deg,#17251fd9,#17251f63 75%,#17251f26)}.hero-inner{padding-bottom:35px}.hero h1{font-size:54px}.hero p{font-size:12px;max-width:320px}.search-wrap{margin-top:-42px}.search-panel{padding:0 15px 17px}.tabs{margin-bottom:17px}.tab{padding:17px 15px 14px;font-size:11px}.search-fields{grid-template-columns:1fr 1fr;gap:12px}.search-fields .field:first-child{grid-column:1/-1}.search-btn{grid-column:1/-1}.field input,.field select{padding:12px 10px}.section,.featured,.stays{padding-top:70px}.section-head{display:block}.section-head .text-link{display:inline-block;margin-top:20px}.heading{font-size:35px}.category-grid{gap:10px}.category{height:205px}.cat-copy{left:13px;bottom:14px}.cat-copy h3{font-size:21px}.cat-copy small{font-size:8px}.listing-grid{grid-template-columns:1fr;gap:15px}.listing-photo{height:235px}.area-section{margin-top:70px;padding:70px 0}.areas{gap:8px}.area{padding:15px 12px}.area strong{font-size:15px}.area small{font-size:9px}.stay-feature{grid-template-columns:1fr}.stay-image{min-height:260px;height:260px}.stay-copy{padding:35px 25px}.stay-copy h2{font-size:35px}.sell{padding:52px 0}.sell-inner{align-items:flex-start;flex-direction:column}.sell h2{font-size:32px}.about{padding:70px 0;grid-template-columns:1fr;gap:18px}.values{gap:12px}.value strong{font-size:16px}.value small{font-size:9px}.footer-top{grid-template-columns:1fr 1fr;gap:28px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:9px}.modal-form{grid-template-columns:1fr}.modal-form .wide{grid-column:1}.modal-card{padding:24px}.toast{width:calc(100% - 32px);text-align:center}}
+
+/* THomIN reference look — twilight plum, rose glass and butterfly motion */
+:root{--ink:#382b3d;--muted:#a99aa9;--paper:#21172a;--white:#fff;--line:#e8cde5;--green:#63365f;--sage:#f3e7f1;--gold:#e6a9d0;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",sans-serif}
+body{background:#21172a;color:#fff}
+.topline{display:none}
+header{position:absolute;top:0;left:0;width:100%;height:104px;background:transparent;border:0;color:#fff;z-index:12}
+.nav{width:min(1450px,calc(100% - 80px))}
+.logo{display:flex;align-items:center;gap:0;position:relative;color:#f5d8ef;font:500 43px/1 var(--serif);letter-spacing:0}
+.brand-logo{display:none}
+.logo:after{content:"The Home In";position:absolute;left:0;right:0;top:47px;text-align:center;font:400 10px var(--serif);letter-spacing:2px;color:#eac9e2}
+.logo b{color:#f5d8ef;font-weight:500}
+.navlinks{gap:30px}
+.navlinks a{color:#fff;font:500 13px var(--serif)}
+.navlinks a:hover{color:#ffd0ef}
+.navright .outline,.navright .solid{border:1px solid #f4c5e8;background:#ffffff13;color:#fff;border-radius:28px;padding:13px 22px;backdrop-filter:blur(16px)}
+.navright .solid{display:none}
+.menu{color:white}
+.hero{height:850px;min-height:760px;max-height:none;background:#34213e;align-items:flex-start}
+.hero-img{object-fit:cover;object-position:center 50%}
+.hero-video{opacity:1;filter:saturate(.82) hue-rotate(8deg)}
+.hero:after{display:none}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(35,19,47,.66),rgba(54,28,65,.25) 52%,rgba(30,17,40,.08)),linear-gradient(0deg,rgba(32,17,42,.52),transparent 55%),rgba(119,53,111,.12)}
+.hero-inner{z-index:2;padding-top:190px;padding-bottom:0}
+.hero-brand{position:relative;width:max-content;margin-bottom:24px;color:#f4c8e9}
+.hero-brand-name{display:block;font:500 clamp(68px,8vw,106px)/.95 var(--serif);letter-spacing:1px}
+.hero-brand-tag{display:block;text-align:center;font:400 15px var(--serif);letter-spacing:4px;margin-top:12px}
+.flying-butterfly{position:absolute;width:58px;height:58px;top:-19px;left:0;color:#ffb8e9;filter:drop-shadow(0 0 8px #ff9ce5);animation:butterflyFlight 5s ease-in-out infinite}
+@keyframes butterflyFlight{0%,100%{transform:translate(0,8px) rotate(-9deg)}45%{transform:translate(174px,-7px) rotate(12deg)}75%{transform:translate(174px,-2px) rotate(-4deg)}}
+.hero-inner h1{font:italic 500 clamp(38px,4.6vw,65px)/1.1 var(--serif);letter-spacing:0;max-width:780px;margin:28px 0 22px;color:#ffe1f4}
+.hero-inner p{font:400 19px/1.45 var(--serif);color:#f6e6f1;margin:0;max-width:560px}
+.search-wrap{z-index:5;margin-top:-385px;width:min(1000px,calc(100% - 48px))}
+.search-panel{background:rgba(71,42,78,.43);border:1px solid rgba(255,211,242,.58);border-radius:28px;padding:0 17px 15px;box-shadow:0 12px 42px #160b2390,inset 0 1px #fff5;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.tabs{border:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.tab{color:#fff;border-radius:24px;padding:17px 8px 14px;font:500 14px var(--serif)}
+.tab.active{background:linear-gradient(120deg,#d95ab6,#9b48a8);color:white;box-shadow:0 0 18px #f58ad7a8}
+.tab.active:after{display:none}
+.search-fields{background:rgba(255,235,250,.91);border:1px solid #fff;border-radius:28px;padding:7px;grid-template-columns:1.5fr 1fr auto;gap:0;align-items:center}
+.search-fields .field{padding:0 14px;border-right:1px solid #cdb9ce}
+.search-fields .field label{display:none}
+.search-fields .field input,.search-fields .field select{border:0;background:transparent;padding:13px 4px;color:#4d3c50;font-size:13px}
+.search-btn{height:48px;border-radius:24px;background:linear-gradient(110deg,#56276d,#d34aab);padding:0 30px;font:500 14px var(--serif)}
+.search-note{color:#f5dced;margin:10px 8px 0;font-size:10px}
+.section{padding-top:60px}
+.section-head .eyebrow,.eyebrow{color:#efb3dc}
+.heading{color:#fff}
+.sub{color:#e3d0e0}
+.category-grid{gap:20px}
+.category{height:260px;border-radius:22px;border:1px solid #f4c9eb;box-shadow:0 8px 30px #10091b66;overflow:hidden}
+.category:after{background:linear-gradient(0deg,rgba(37,19,46,.83),rgba(49,23,54,.08) 72%)}
+.category img{filter:saturate(.85)}
+.cat-copy{left:23px;bottom:20px}
+.cat-copy small{color:#f3c8e5}
+.cat-copy h3{font:500 24px var(--serif)}
+.featured,.stays,.about{color:#fff}
+.featured{padding-top:100px}
+.filters .filter{background:#4c3152;border-color:#986b91;color:#f8e5f3}
+.filters .filter.active{background:#b94e9d;border-color:#e7a5d2}
+.listing{background:#35243d;border:1px solid #765677;color:white}
+.listing-body .place,.listing-body .meta{color:#ddc9dc}
+.listing-body .meta{border-color:#765677}
+.listing-price{color:#ffe0f3}
+.listing h3{color:#fff}
+.pill{background:#f4dff0;color:#623e63}
+.heart{background:#f7e9f4;color:#663d67}
+.area-section{background:#2b1d34}
+.area{background:#3d2b46;border-color:#765b78;color:#fff}
+.area small{color:#d7bfd6}
+.stay-feature{background:#38263f}
+.stay-copy p{color:#e0cfe0}
+.stay-copy h2{color:#fff}
+.sell{background:#4e2d57}
+.about-copy,.value small{color:#ddcadd}
+.value{border-color:#805f82}
+.value strong{color:#fff}
+footer{background:#24182d;color:#fff}
+.footer-col a,.footer-brand p,.footer-bottom{color:#d6c3d7}
+.footer-bottom{border-color:#604663}
+.footer-col strong{color:#f4d6eb}
+@media(max-width:900px){.nav{width:calc(100% - 38px)}.hero{height:790px}.hero-inner{padding-top:175px}.search-wrap{margin-top:-350px}.navlinks{gap:15px}.navlinks a{font-size:11px}}
+@media(max-width:650px){header{height:76px}.logo{font-size:32px}.logo:after{top:36px;font-size:8px}.navlinks{background:rgba(48,29,57,.96);backdrop-filter:blur(20px)}.navright .outline{display:none}.hero{height:760px;min-height:760px}.hero-inner{padding-top:150px}.hero-brand-name{font-size:70px}.hero-brand-tag{font-size:11px}.flying-butterfly{width:43px;height:43px;animation-name:butterflyFlightMobile}.hero-inner h1{font-size:39px;max-width:340px}.hero-inner p{font-size:15px}.search-wrap{margin-top:-340px;width:calc(100% - 26px)}.search-panel{padding:0 9px 12px;border-radius:19px}.tab{font-size:10px;padding:14px 3px}.search-fields{grid-template-columns:1fr 1fr;border-radius:17px}.search-fields .field:first-child{grid-column:1/-1;border-bottom:1px solid #cdb9ce;border-right:0}.search-fields .field{padding:0 9px}.search-fields .field input,.search-fields .field select{font-size:10px;padding:10px 2px}.search-btn{grid-column:1/-1;height:40px;margin-top:5px}.section{padding-top:42px}.category-grid{gap:10px}.category{height:185px;border-radius:15px}.cat-copy{left:13px;bottom:13px}.cat-copy h3{font-size:18px}.cat-copy small{font-size:8px}.featured,.stays{padding-top:70px}.area-section{padding:65px 0}.sell{padding:50px 0}.about{padding:65px 0}.footer-top{gap:25px}}
+@keyframes butterflyFlightMobile{0%,100%{transform:translate(0,7px) rotate(-9deg)}45%{transform:translate(112px,-5px) rotate(12deg)}75%{transform:translate(112px,-2px) rotate(-4deg)}}
 </style>
 </head>
 <body>
@@ -47,13 +128,18 @@ footer{background:#f4f3ed;padding:48px 0 22px}.footer-top{display:grid;grid-temp
 </div></header>
 <main>
 <section class="hero" id="home">
-<video class="hero-img hero-video" id="hero-video" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90" aria-label="Silent cinematic tour of luxury homes, farmhouses and hotels">
-<source src="https://www.pexels.com/download/video/4407791/" type="video/mp4">
+<video class="hero-img hero-video" id="hero-video" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90" aria-label="Cinematic tour of luxury homes, farmhouses and hotels">
+<source src="https://www.pexels.com/download/video/40807486/" type="video/mp4">
 </video>
-<div class="container hero-inner"><div class="kicker">Spaces to live. Places to escape.</div><h1>Find a place<br>for your <em>next chapter.</em></h1><p>From considered city homes to private farmhouse escapes, discover places that make coming home — or getting away — feel special.</p><a class="hero-link" href="#discover">Discover THomIN <span>↗</span></a></div>
+<div class="hero-shade"></div>
+<div class="container hero-inner">
+<div class="hero-brand"><span class="hero-brand-name">THomIN</span><span class="hero-brand-tag">— The Home In —</span><svg class="flying-butterfly" viewBox="0 0 64 64" aria-hidden="true"><path d="M31 31C17 4 3 5 7 23c3 12 14 15 24 11C13 38 9 54 20 55c8 1 12-10 12-21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M33 31C47 4 61 5 57 23c-3 12-14 15-24 11 18 4 22 20 11 21-8 1-12-10-12-21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M32 27v28M29 28l-5-5m11 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+<h1>Find Your Place. Feel at Home.</h1>
+<p>Premium Real Estate &amp; Hospitality Platform<br>in Islamabad and beyond.</p>
+</div>
 </section>
 <div class="container search-wrap" id="discover"><div class="search-panel">
-<div class="tabs" role="tablist" aria-label="Search category"><button class="tab active" data-mode="buy">Buy</button><button class="tab" data-mode="rent">Rent</button><button class="tab" data-mode="stay">Stays</button></div>
+<div class="tabs" role="tablist" aria-label="Search category"><button class="tab active" data-mode="buy">⌂ &nbsp; Buy &amp; Sell</button><button class="tab" data-mode="rent">⌕ &nbsp; Rent</button><button class="tab" data-mode="farmhouse">♧ &nbsp; Farmhouse Stays</button><button class="tab" data-mode="hotel">▣ &nbsp; Hotels</button></div>
 <div class="search-fields">
 <div class="field"><label for="location">Location</label><input id="location" list="locations" placeholder="Islamabad, DHA, Bahria Town"><datalist id="locations"><option>Islamabad</option><option>DHA Islamabad</option><option>Bahria Town</option><option>F-6, Islamabad</option><option>F-7, Islamabad</option><option>E-11, Islamabad</option><option>B-17, Islamabad</option><option>Rawalpindi</option></datalist></div>
 <div class="field"><label for="kind" id="kind-label">Property type</label><select id="kind"><option value="all">All types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Farmhouse</option></select></div>
@@ -139,6 +225,33 @@ tourVideo.play().catch(()=>{});
 tourVideo.classList.remove("is-loading");
 tourVideo.style.display="none";
 }
+});
+tourVideo.play().catch(()=>{});
+}
+<script>
+(function(){
+const tourVideo=document.getElementById("hero-video");
+if(tourVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+const clips=[
+"https://www.pexels.com/download/video/40807486/",
+"https://www.pexels.com/download/video/34073714/",
+"https://www.pexels.com/download/video/4185240/",
+"https://www.pexels.com/download/video/40807458/"
+];
+let clipIndex=0, switching=false;
+tourVideo.loop=false;
+tourVideo.muted=true;
+tourVideo.addEventListener("ended",()=>{
+if(switching)return;
+switching=true;
+clipIndex=(clipIndex+1)%clips.length;
+tourVideo.src=clips[clipIndex];
+tourVideo.load();
+tourVideo.play().catch(()=>{});
+switching=false;
+});
+tourVideo.addEventListener("error",()=>{
+if(clipIndex<clips.length-1){clipIndex++;tourVideo.src=clips[clipIndex];tourVideo.load();tourVideo.play().catch(()=>{});}
 });
 tourVideo.play().catch(()=>{});
 }
