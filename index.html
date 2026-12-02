@@ -216,8 +216,8 @@ footer{background:#fff0f6;color:#704d62}.footer-col a,.footer-brand p,.footer-bo
 </div></header>
 <main>
 <section class="hero" id="home">
-<video class="hero-img hero-video" id="hero-video" autoplay muted playsinline loop preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90" aria-label="Continuous luxury home and hospitality property tour">
-<source src="https://www.pexels.com/download/video/40807486/" type="video/mp4">
+<video class="hero-img hero-video" id="hero-video" autoplay muted playsinline loop preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" aria-label="Luxury homes and resort aerial video">
+<source src="https://videos.pexels.com/video-files/15854157/15854157-hd_1920_1080_30fps.mp4" type="video/mp4">
 </video>
 <div class="hero-shade"></div>
 <div class="container hero-inner">
@@ -320,29 +320,16 @@ tourVideo.play().catch(()=>{});
 }
 <script>
 (function(){
-const tourVideo=document.getElementById("hero-video");
-if(tourVideo){
- const clips=[
-  "https://www.pexels.com/download/video/40807486/",
-  "https://www.pexels.com/download/video/34073714/",
-  "https://www.pexels.com/download/video/31245009/",
-  "https://www.pexels.com/download/video/27690862/"
- ];
- let current=0, advancing=false;
- tourVideo.removeAttribute("loop");
- tourVideo.muted=true;
- tourVideo.playsInline=true;
- function playClip(index){
-  current=index%clips.length;
-  advancing=false;
-  tourVideo.src=clips[current];
-  tourVideo.load();
-  const p=tourVideo.play();
-  if(p&&p.catch)p.catch(()=>{});
- }
- tourVideo.addEventListener("ended",()=>{if(!advancing){advancing=true;playClip(current+1)}});
- tourVideo.addEventListener("error",()=>{if(!advancing){advancing=true;playClip(current+1)}});
- playClip(0);
+const video=document.getElementById("hero-video");
+if(video){
+ video.muted=true;
+ video.defaultMuted=true;
+ video.loop=true;
+ video.playsInline=true;
+ const start=()=>video.play().catch(()=>{});
+ video.addEventListener("canplay",start,{once:true});
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)start()});
+ start();
 }
 let mode="buy",filter="all",intent="property";
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -358,10 +345,9 @@ function setMode(next){
 }
 function applyFilters(){
  const loc=$("#location").value.trim().toLowerCase(),kind=$("#kind").value,budget=$("#budget").value;
- const stayMode=mode==="farmhouse"||mode==="hotel";
- let shown=0;
+ const stayMode=mode==="farmhouse"||mode==="hotel";let shown=0;
  cards.forEach(c=>{
-  const locationMatch=!loc||c.dataset.location.toLowerCase().includes(loc)||loc==="islamabad"&&c.dataset.location.toLowerCase().includes("islamabad");
+  const locationMatch=!loc||c.dataset.location.toLowerCase().includes(loc);
   const modeMatch=mode==="buy"?c.dataset.mode==="buy":mode==="rent"?c.dataset.mode==="rent":mode==="farmhouse"?c.dataset.type==="Farmhouse":mode==="hotel"?c.dataset.type==="Hotel"||c.dataset.type==="Serviced apartment":false;
   const typeMatch=kind==="all"||c.dataset.type===kind;
   const budgetMatch=stayMode||budget==="all"||(budget==="1"?+c.dataset.price<1:budget==="3"?+c.dataset.price>=1&&+c.dataset.price<=3:budget==="5"?+c.dataset.price>3&&+c.dataset.price<=5:+c.dataset.price>5);
