@@ -1,0 +1,52 @@
+name: Fetch free THomIN hero videos
+
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-hero-videos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install downloader
+        run: |
+          python -m pip install --upgrade yt-dlp
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Download free stock clips
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p assets/videos
+          download_clip() {
+            local name="$1"
+            local url="$2"
+            echo "Trying $name from $url"
+            yt-dlp --no-warnings --no-playlist -f "best[ext=mp4][height<=1080]/best[ext=mp4]/best" \
+              --max-filesize 45M -o "assets/videos/${name}.%(ext)s" "$url"
+          }
+          download_clip homes "https://www.pexels.com/video/aerial-view-of-residential-neighborhood-35921277/" || true
+          download_clip community "https://www.pexels.com/video/luxury-villa-aerial-view-in-premium-community-34805558/" || true
+          download_clip farmhouse "https://www.pexels.com/video/punjabi-old-farm-house-drone-footage-20119487/" || true
+          download_clip resort "https://www.pexels.com/video/a-drone-video-of-a-villa-resort-4407791/" || true
+          download_clip hotel "https://www.pexels.com/video/aerial-view-of-luxury-hotel-pool-on-sunny-day-36009534/" || true
+          echo "Downloaded files:"
+          find assets/videos -maxdepth 1 -type f -printf '%f %s bytes\n'
+          test -n "$(find assets/videos -type f -name '*.mp4' -print -quit)"
+      - name: Commit downloaded clips
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/videos
+          git diff --cached --quiet && exit 0
+          git commit -m "Add free stock footage for THomIN hero"
+          git push
