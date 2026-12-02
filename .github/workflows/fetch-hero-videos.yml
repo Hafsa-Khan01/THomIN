@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - name: Install downloader
         run: |
-          python -m pip install --upgrade yt-dlp
+          python -m pip install --upgrade "yt-dlp[default,curl-cffi]"
           sudo apt-get update
           sudo apt-get install -y ffmpeg
       - name: Download free stock clips
@@ -31,7 +31,7 @@ jobs:
             local name="$1"
             local url="$2"
             echo "Trying $name from $url"
-            yt-dlp --no-warnings --no-playlist -f "best[ext=mp4][height<=1080]/best[ext=mp4]/best" \
+            yt-dlp --impersonate chrome --extractor-args "generic:impersonate" --no-warnings --no-playlist -f "best[ext=mp4][height<=1080]/best[ext=mp4]/best" \
               --max-filesize 45M -o "assets/videos/${name}.%(ext)s" "$url"
           }
           download_clip homes "https://www.pexels.com/video/aerial-view-of-residential-neighborhood-35921277/" || true
