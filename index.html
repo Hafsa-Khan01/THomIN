@@ -346,10 +346,9 @@ header .navlinks a:hover, header .navlinks a:focus-visible {
 const video=document.getElementById("hero-video");
 if(video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
  const tourClips=[
-  "https://videos.pexels.com/video-files/35921277/35921277-hd_3840_2160_23.98fps.mp4",
-  "https://videos.pexels.com/video-files/35135695/35135695-hd_3840_2160_30fps.mp4",
-  "https://videos.pexels.com/video-files/34453818/34453818-hd_1080_1920_30fps.mp4",
-  "https://videos.pexels.com/video-files/36009534/36009534-hd_1920_1080_30fps.mp4"
+  "./assets/videos/homes.mp4",
+  "./assets/videos/farmhouse.mp4",
+  "./assets/videos/hotel.mp4"
  ];
  let clipIndex=0,failed=new Set(),switching=false;
  video.loop=false;
