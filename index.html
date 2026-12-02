@@ -216,6 +216,19 @@ footer{background:#fff0f6;color:#704d62}.footer-col a,.footer-brand p,.footer-bo
 .contact-button b{font-size:18px;font-weight:400}
 .contact-action small{display:block;color:#988899;font-size:9px;line-height:1.6;margin-top:13px}
 @media(max-width:650px){.contact-section{padding:65px 0}.contact-inner{grid-template-columns:1fr;gap:28px}.contact-action{padding:22px}}
+
+/* Header-only alignment and spacing refinement */
+header{height:88px!important;background:rgba(49,27,48,.24)!important;border-bottom:1px solid rgba(255,226,243,.22)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header .nav{display:flex;align-items:center;justify-content:space-between;gap:26px;min-height:88px}
+header .brand-logo{flex:0 0 auto;align-items:center;gap:9px}
+header .brand-word{font-size:35px;line-height:1;letter-spacing:-.6px}
+header .navlinks{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,29px);white-space:nowrap}
+header .navlinks a{font-size:13px;line-height:1.2}
+header .navright{flex:0 0 auto;display:flex;align-items:center}
+header .navright .outline{padding:12px 20px;white-space:nowrap;font-size:11px}
+@media(max-width:900px){header .nav{gap:14px}header .navlinks{gap:13px}header .navlinks a{font-size:11px}header .brand-word{font-size:30px}header .brand-butterfly{width:37px;height:37px}}
+@media(max-width:650px){header{height:76px!important}header .nav{min-height:76px;width:calc(100% - 32px)}header .navlinks{display:none}header .navright .outline{display:none}header .menu{display:block;color:#fff;font-size:25px;padding:7px 9px}header .brand-word{font-size:28px}header .brand-butterfly{width:34px;height:34px}}
+
 </style>
 <style id="contact-visibility-override">
 #contact.contact-section{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;min-height:250px!important;margin:0!important;padding:86px 0!important;background:linear-gradient(115deg,#f8eaf2,#eee3f0)!important;overflow:visible!important}
