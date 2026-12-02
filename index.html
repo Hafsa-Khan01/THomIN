@@ -37,7 +37,12 @@ body{background:#21172a;color:#fff}
 header{position:absolute;top:0;left:0;width:100%;height:104px;background:transparent;border:0;color:#fff;z-index:12}
 .nav{width:min(1450px,calc(100% - 80px))}
 .logo{display:flex;align-items:center;gap:0;position:relative;color:#f5d8ef;font:500 43px/1 var(--serif);letter-spacing:0}
-.brand-logo{display:none}
+.brand-logo{display:inline-flex;align-items:center;gap:8px;color:#f3bce8;position:relative;overflow:visible}
+.brand-butterfly{width:43px;height:43px;flex:none;color:#ffb8e9;filter:drop-shadow(0 0 7px #ff9ce5);animation:brandButterflyFlight 4.8s ease-in-out infinite}
+.brand-word{font:500 34px/1 var(--serif);letter-spacing:-.5px;color:#f7d8f0;white-space:nowrap}
+.brand-word small{display:block;text-align:center;font:400 9px/1.5 var(--serif);letter-spacing:2px;color:#f1cce7;margin-top:5px}
+@keyframes brandButterflyFlight{0%,100%{transform:translateX(0) translateY(3px) rotate(-8deg)}45%,72%{transform:translateX(108px) translateY(-5px) rotate(9deg)}}
+
 .logo:after{content:"The Home In";position:absolute;left:0;right:0;top:47px;text-align:center;font:400 10px var(--serif);letter-spacing:2px;color:#eac9e2}
 .logo b{color:#f5d8ef;font-weight:500}
 .navlinks{gap:30px}
