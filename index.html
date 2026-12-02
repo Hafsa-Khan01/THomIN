@@ -115,6 +115,55 @@ footer{background:#24182d;color:#fff}
 @media(max-width:900px){.nav{width:calc(100% - 38px)}.hero{height:790px}.hero-inner{padding-top:175px}.search-wrap{margin-top:-350px}.navlinks{gap:15px}.navlinks a{font-size:11px}}
 @media(max-width:650px){header{height:76px}.logo{font-size:32px}.logo:after{top:36px;font-size:8px}.navlinks{background:rgba(48,29,57,.96);backdrop-filter:blur(20px)}.navright .outline{display:none}.hero{height:760px;min-height:760px}.hero-inner{padding-top:150px}.hero-brand-name{font-size:70px}.hero-brand-tag{font-size:11px}.flying-butterfly{width:43px;height:43px;animation-name:butterflyFlightMobile}.hero-inner h1{font-size:39px;max-width:340px}.hero-inner p{font-size:15px}.search-wrap{margin-top:-340px;width:calc(100% - 26px)}.search-panel{padding:0 9px 12px;border-radius:19px}.tab{font-size:10px;padding:14px 3px}.search-fields{grid-template-columns:1fr 1fr;border-radius:17px}.search-fields .field:first-child{grid-column:1/-1;border-bottom:1px solid #cdb9ce;border-right:0}.search-fields .field{padding:0 9px}.search-fields .field input,.search-fields .field select{font-size:10px;padding:10px 2px}.search-btn{grid-column:1/-1;height:40px;margin-top:5px}.section{padding-top:42px}.category-grid{gap:10px}.category{height:185px;border-radius:15px}.cat-copy{left:13px;bottom:13px}.cat-copy h3{font-size:18px}.cat-copy small{font-size:8px}.featured,.stays{padding-top:70px}.area-section{padding:65px 0}.sell{padding:50px 0}.about{padding:65px 0}.footer-top{gap:25px}}
 @keyframes butterflyFlightMobile{0%,100%{transform:translate(0,7px) rotate(-9deg)}45%{transform:translate(112px,-5px) rotate(12deg)}75%{transform:translate(112px,-2px) rotate(-4deg)}}
+
+/* THomIN — pink & white luxury glass direction */
+:root{--ink:#4a3042;--muted:#bda8b8;--paper:#fff8fc;--white:#fff;--line:#f2d7e7;--green:#c65398;--sage:#fff0f7;--gold:#eaa3ca}
+body{background:#fff8fc;color:#4a3042}
+header{position:absolute;top:0;left:0;width:100%;height:92px;background:transparent;border:0;z-index:20}
+.nav{width:min(1450px,calc(100% - 72px))}
+.brand-logo{display:inline-flex;align-items:center;gap:8px;color:#ffd0eb;position:relative;overflow:visible}
+.brand-butterfly{width:43px;height:43px;flex:none;color:#ffb4df;filter:drop-shadow(0 0 7px #ff8fd1);animation:brandButterflyFlight 4.8s ease-in-out infinite}
+.brand-word{font:500 34px/1 var(--serif);letter-spacing:-.5px;color:#fff0fa;white-space:nowrap}
+.brand-word small{display:block;text-align:center;font:400 9px/1.5 var(--serif);letter-spacing:2px;color:#f8d8eb;margin-top:5px}
+@keyframes brandButterflyFlight{0%,100%{transform:translateX(0) translateY(3px) rotate(-8deg)}45%,72%{transform:translateX(108px) translateY(-5px) rotate(9deg)}}
+.navlinks{gap:27px}.navlinks a{color:#fff;font:500 13px var(--serif);text-shadow:0 1px 8px #351b35}
+.navright .outline{border:1px solid #f9d1e8;background:rgba(255,235,248,.12);color:#fff;border-radius:28px;padding:13px 22px;backdrop-filter:blur(16px)}
+.navright .solid{display:none}.menu{color:#fff}
+.hero{height:760px;min-height:700px;max-height:850px;position:relative;background:#4a2b48;overflow:hidden;display:flex;align-items:flex-start}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.hero-video{opacity:1;filter:saturate(.86) hue-rotate(326deg) brightness(.9)}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(55,26,54,.58),rgba(87,40,76,.20) 56%,rgba(48,23,46,.06)),linear-gradient(0deg,rgba(53,23,47,.48),transparent 55%),rgba(222,111,174,.15)}
+.hero-inner{position:relative;z-index:2;color:#fff;padding-top:180px;padding-bottom:0}
+.hero-inner h1{font:italic 500 clamp(42px,5.3vw,70px)/1.12 var(--serif);letter-spacing:0;max-width:780px;margin:22px 0 18px;color:#fff1fa;text-shadow:0 2px 20px #3b1d37}
+.hero-inner h1 em{font-weight:500;color:#ffd0eb}
+.hero-inner p{font:400 18px/1.5 var(--serif);color:#fff0f8;margin:0;max-width:500px;text-shadow:0 1px 12px #351a35}
+.search-wrap{position:relative;z-index:5;margin-top:-250px;width:min(1000px,calc(100% - 48px))}
+.search-panel{background:rgba(104,58,91,.48);border:1px solid rgba(255,220,240,.68);border-radius:28px;padding:0 16px 15px;box-shadow:0 15px 50px rgba(40,16,36,.34),inset 0 1px #fff7;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border:0;margin:0 0 8px}
+.tab{border:0;background:transparent;color:#fff5fb;border-radius:24px;padding:16px 8px;font:500 14px var(--serif);cursor:pointer}
+.tab.active{background:linear-gradient(110deg,#e47fbd,#c64b9c);color:white;box-shadow:0 0 20px rgba(247,145,205,.42)}
+.tab.active:after{display:none}
+.search-fields{display:grid;grid-template-columns:1.45fr 1fr .8fr auto;gap:0;align-items:center;background:rgba(255,242,250,.95);border:1px solid #fff;border-radius:26px;padding:7px}
+.field{padding:0 12px;border-right:1px solid #e5cddd}.field label{display:none}
+.field input,.field select{border:0;background:transparent;padding:13px 4px;color:#5c4056;font-size:13px;width:100%;outline:none}
+.search-btn{height:48px;border-radius:24px;background:linear-gradient(110deg,#a83b89,#e65cae);padding:0 28px;color:white;font:500 14px var(--serif);box-shadow:0 4px 15px #d45ba766}
+.search-note{color:#fff0fa;margin:10px 8px 0;font-size:10px}
+.section{padding-top:68px}.section-head .eyebrow,.eyebrow{color:#c65a9a}
+.heading{color:#4c3045}.sub{color:#94798c}
+.category-grid{gap:20px}.category{height:260px;border-radius:22px;border:1px solid #f5c5e2;box-shadow:0 8px 30px #6c345333,0 0 14px #ee9bc922;overflow:hidden}
+.category:after{background:linear-gradient(0deg,rgba(54,27,49,.82),rgba(75,35,66,.06) 72%)}
+.cat-copy{left:23px;bottom:20px}.cat-copy small{color:#f6cde5}.cat-copy h3{font:500 24px var(--serif)}
+.featured{padding-top:95px}.filters .filter{background:#fff0f7;border-color:#ecc6dc;color:#82566f}.filters .filter.active{background:#cf5b9e;border-color:#cf5b9e;color:white}
+.listing{background:#fff;border:1px solid #f0dce8;color:#4a3042}.listing-body .place,.listing-body .meta{color:#967e90}.listing-body .meta{border-color:#f0dce8}.listing-price{color:#b44987}.listing h3{color:#4a3042}
+.pill{background:#fce5f1;color:#9b4779}.heart{background:#fff0f7;color:#a9477e}
+.area-section{background:#fff3f9}.area{background:#fff;border-color:#efd6e5;color:#583c50}.area small{color:#9a7b8f}
+.stay-feature{background:#fff0f7}.stay-copy p{color:#8d7085}.stay-copy h2{color:#4a3042}
+.sell{background:linear-gradient(110deg,#71375f,#c45295)}
+.about-copy,.value small{color:#947c8e}.value{border-color:#efd6e5}.value strong{color:#51384b}
+footer{background:#2d1b2b;color:#fff}.footer-col a,.footer-brand p,.footer-bottom{color:#e4cfe0}.footer-bottom{border-color:#68425f}.footer-col strong{color:#ffe2f2}
+@media(max-width:900px){.nav{width:calc(100% - 38px)}.hero{height:720px}.hero-inner{padding-top:160px}.search-wrap{margin-top:-230px}.navlinks{gap:15px}.navlinks a{font-size:11px}}
+@media(max-width:650px){header{height:76px}.brand-word{font-size:27px}.brand-butterfly{width:36px;height:36px}.navlinks{background:rgba(67,35,61,.96);backdrop-filter:blur(20px)}.navright .outline{display:none}.hero{height:700px;min-height:680px}.hero-inner{padding-top:155px}.hero-inner h1{font-size:40px;max-width:350px}.hero-inner p{font-size:15px}.search-wrap{margin-top:-235px;width:calc(100% - 26px)}.search-panel{padding:0 9px 12px;border-radius:19px}.tabs{gap:2px}.tab{font-size:10px;padding:14px 3px}.search-fields{grid-template-columns:1fr 1fr;border-radius:17px}.field:first-child{grid-column:1/-1;border-bottom:1px solid #e5cddd;border-right:0}.field{padding:0 9px}.field input,.field select{font-size:10px;padding:10px 2px}.search-btn{grid-column:1/-1;height:40px;margin-top:5px}.section{padding-top:44px}.category-grid{gap:10px}.category{height:185px;border-radius:15px}.cat-copy{left:13px;bottom:13px}.cat-copy h3{font-size:18px}.cat-copy small{font-size:8px}.featured,.stays{padding-top:70px}.area-section{padding:65px 0}.sell{padding:50px 0}.about{padding:65px 0}.footer-top{gap:25px}}
+@media(prefers-reduced-motion:reduce){.brand-butterfly{animation:none}}
 </style>
 </head>
 <body>
@@ -133,13 +182,12 @@ footer{background:#24182d;color:#fff}
 </div></header>
 <main>
 <section class="hero" id="home">
-<video class="hero-img hero-video" id="hero-video" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90" aria-label="Cinematic tour of luxury homes, farmhouses and hotels">
+<video class="hero-img hero-video" id="hero-video" autoplay muted playsinline loop preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90" aria-label="Continuous luxury home and hospitality property tour">
 <source src="https://www.pexels.com/download/video/40807486/" type="video/mp4">
 </video>
 <div class="hero-shade"></div>
 <div class="container hero-inner">
-<div class="hero-brand"><span class="hero-brand-name">THomIN</span><span class="hero-brand-tag">— The Home In —</span><svg class="flying-butterfly" viewBox="0 0 64 64" aria-hidden="true"><path d="M31 31C17 4 3 5 7 23c3 12 14 15 24 11C13 38 9 54 20 55c8 1 12-10 12-21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M33 31C47 4 61 5 57 23c-3 12-14 15-24 11 18 4 22 20 11 21-8 1-12-10-12-21Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M32 27v28M29 28l-5-5m11 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
-<h1>Find Your Place. Feel at Home.</h1>
+<h1>Find Your Place. <em>Feel at Home.</em></h1>
 <p>Premium Real Estate &amp; Hospitality Platform<br>in Islamabad and beyond.</p>
 </div>
 </section>
@@ -264,9 +312,9 @@ let mode="buy",filter="all",intent="property";
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const cards=$$(".listing[data-type]");
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2800)}
-function setMode(next){mode=next;$$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));$("#kind-label").textContent=mode==="stay"?"Stay type":"Property type";$("#kind").innerHTML=mode==="stay"?"<option value='all'>All stays</option><option>Farmhouse</option><option>Hotel</option><option>Villa</option>":"<option value='all'>All types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Farmhouse</option>";$("#search-note").textContent=mode==="stay"?"Browse stay concepts. Dates, prices and availability are not live or bookable.":"Explore sample property listings. Prices and availability are illustrative, not live market data."}
-function applyFilters(){const loc=$("#location").value.trim().toLowerCase(),kind=$("#kind").value,budget=$("#budget").value;let shown=0;cards.forEach(c=>{const locationMatch=!loc||c.dataset.location.toLowerCase().includes(loc)||loc==="islamabad"&&c.dataset.location.toLowerCase().includes("islamabad"),modeMatch=mode==="buy"?c.dataset.mode==="buy":mode==="rent"?c.dataset.mode==="rent":false,typeMatch=kind==="all"||c.dataset.type===kind,budgetMatch=budget==="all"||(budget==="1"?+c.dataset.price<1:budget==="3"?+c.dataset.price>=1&&+c.dataset.price<=3:budget==="5"?+c.dataset.price>3&&+c.dataset.price<=5:+c.dataset.price>5),filterMatch=filter==="all"||c.dataset.type===filter;const visible=mode!=="stay"&&modeMatch&&typeMatch&&budgetMatch&&filterMatch&&locationMatch;c.style.display=visible?"":"none";if(visible)shown++});$("#empty").style.display=shown?"none":"block";$("#homes").scrollIntoView({behavior:"smooth",block:"start"});if(mode==="stay")toast("Stay concepts are shown below — live booking is not connected yet.");}
-$$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));if(mode==="stay"){$("#stays").scrollIntoView({behavior:"smooth"});toast("Explore sample stays. No live availability or reservations yet.");}else applyFilters()}));
+function setMode(next){mode=next;$$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));const stayMode=mode==="farmhouse"||mode==="hotel";$("#kind-label").textContent=stayMode?"Stay type":"Property type";$("#kind").innerHTML=stayMode?(mode==="farmhouse"?"<option value='all'>All farmhouses</option><option>Farmhouse</option>":"<option value='all'>All hotels</option><option>Hotel</option><option>Serviced apartment</option>"):"<option value='all'>All types</option><option>House</option><option>Apartment</option><option>Plot</option>";$("#search-note").textContent=stayMode?"Browse sample stay concepts. Dates and availability are not live or bookable.":"Explore sample property listings. Prices are illustrative, not live market data."}
+function applyFilters(){const loc=$("#location").value.trim().toLowerCase(),kind=$("#kind").value,budget=$("#budget").value;let shown=0;cards.forEach(c=>{const locationMatch=!loc||c.dataset.location.toLowerCase().includes(loc)||loc==="islamabad"&&c.dataset.location.toLowerCase().includes("islamabad"),modeMatch=mode==="buy"?c.dataset.mode==="buy":mode==="rent"?c.dataset.mode==="rent":mode==="farmhouse"?c.dataset.type==="Farmhouse":mode==="hotel"?c.dataset.type==="Hotel"||c.dataset.type==="Serviced apartment":false,typeMatch=kind==="all"||c.dataset.type===kind,budgetMatch=budget==="all"||(budget==="1"?+c.dataset.price<1:budget==="3"?+c.dataset.price>=1&&+c.dataset.price<=3:budget==="5"?+c.dataset.price>3&&+c.dataset.price<=5:+c.dataset.price>5),filterMatch=filter==="all"||c.dataset.type===filter;const visible=modeMatch&&typeMatch&&budgetMatch&&filterMatch&&locationMatch;c.style.display=visible?"":"none";if(visible)shown++});$("#empty").style.display=shown?"none":"block";$("#homes").scrollIntoView({behavior:"smooth",block:"start"});if(mode==="farmhouse"||mode==="hotel")toast("Sample stay listings only — live availability is not connected.");}
+$$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));if(mode==="farmhouse"||mode==="hotel"){$("#stays").scrollIntoView({behavior:"smooth"});toast("Explore sample stays. Live availability is not connected.");}else applyFilters()}));
 $("#search").addEventListener("click",applyFilters);
 $$(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));applyFilters()}));
 $$("[data-category]").forEach(a=>a.addEventListener("click",()=>{filter=a.dataset.category;mode="buy";setMode("buy");$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));}));
