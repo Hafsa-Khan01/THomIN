@@ -217,6 +217,15 @@ footer{background:#fff0f6;color:#704d62}.footer-col a,.footer-brand p,.footer-bo
 .contact-action small{display:block;color:#988899;font-size:9px;line-height:1.6;margin-top:13px}
 @media(max-width:650px){.contact-section{padding:65px 0}.contact-inner{grid-template-columns:1fr;gap:28px}.contact-action{padding:22px}}
 </style>
+<style id="contact-visibility-override">
+#contact.contact-section{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;min-height:250px!important;margin:0!important;padding:86px 0!important;background:linear-gradient(115deg,#f8eaf2,#eee3f0)!important;overflow:visible!important}
+#contact .contact-inner{display:grid!important;grid-template-columns:1.2fr .8fr!important;gap:40px!important;align-items:center!important;max-width:1240px!important;margin:0 auto!important;padding:0 32px!important}
+#contact h2{display:block!important;color:#493447!important;font-size:clamp(36px,4.4vw,56px)!important;line-height:1.15!important}
+#contact p{display:block!important;color:#766677!important}
+#contact .contact-action{display:block!important;visibility:visible!important;opacity:1!important}
+#contact .contact-button{display:flex!important}
+@media(max-width:650px){#contact.contact-section{padding:60px 0!important}#contact .contact-inner{grid-template-columns:1fr!important;padding:0 18px!important;gap:24px!important}}
+</style>
 </head>
 <body>
 <div class="topline">A considered way to find <span>·</span> your next place <span>·</span> Islamabad & beyond</div>
@@ -229,7 +238,7 @@ footer{background:#fff0f6;color:#704d62}.footer-col a,.footer-brand p,.footer-bo
 <circle cx="32" cy="30" r="2" fill="currentColor"/>
 </svg>
 <span class="brand-word">THomIN<small>The Home In</small></span></a>
-<nav class="navlinks" id="navlinks"><a href="#homes">Buy</a><a href="#homes" data-rent>Rent</a><a href="#stays">Stays</a><a href="#areas">Explore areas</a><a href="#about">Our story</a><a href="#contact">Contact</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#homes">Buy</a><a href="#homes" data-rent>Rent</a><a href="#stays">Stays</a><a href="#areas">Explore areas</a><a href="#about">Our story</a><a href="#contact" style="color:#a65f88;font-weight:700">Contact</a></nav>
 <div class="navright"><a class="outline" href="#sell">List your property</a><a class="solid" href="#homes">Explore</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></div>
 </div></header>
 <main>
@@ -291,7 +300,6 @@ footer{background:#fff0f6;color:#704d62}.footer-col a,.footer-brand p,.footer-bo
 </div></section>
 <section class="sell" id="sell"><div class="container sell-inner"><div><div class="eyebrow">Have a place to share?</div><h2>Put your property in the picture.</h2><p>Tell us about a home, plot or stay you'd like to feature. Listing enquiries are currently a front-end demo and are not submitted to a server.</p></div><a href="#list-enquiry" id="list-open">List your property ↗</a></div></section>
 <section class="container about" id="about"><div><div class="eyebrow">The THomIN point of view</div><h2 class="heading">A better way to find your place.</h2></div><div><div class="about-copy">THomIN brings property discovery and memorable stays into one considered experience. We believe finding a home, choosing a neighbourhood or planning a weekend away should feel clear, thoughtful and personal. We're starting with Islamabad and its surrounding communities, with room to grow.</div><div class="values"><div class="value"><strong>Considered</strong><small>Thoughtful presentation and useful details.</small></div><div class="value"><strong>Local-first</strong><small>Starting with Islamabad and nearby areas.</small></div><div class="value"><strong>Transparent</strong><small>Clear demo labels while the platform is in development.</small></div></div></div></section>
-</main>
 <section class="contact-section" id="contact">
  <div class="container contact-inner">
   <div class="contact-copy">
@@ -306,6 +314,7 @@ footer{background:#fff0f6;color:#704d62}.footer-col a,.footer-brand p,.footer-bo
   </div>
  </div>
 </section>
+</main>
 <footer><div class="container"><div class="footer-top"><div class="footer-brand"><a class="logo brand-logo" href="#home" aria-label="THomIN — The Home In">
 <svg class="brand-butterfly" viewBox="0 0 64 64" aria-hidden="true">
 <path d="M31 31C17 4 3 5 7 23c3 12 14 15 24 11C13 38 9 54 20 55c8 1 12-10 12-21Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
