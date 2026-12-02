@@ -287,49 +287,43 @@ footer{background:#fff0f6;color:#704d62}.footer-col a,.footer-brand p,.footer-bo
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
-const tourVideo=document.getElementById("hero-video");
-if(tourVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-const tourClips=[
-"https://www.pexels.com/download/video/4407791/",
-"https://www.pexels.com/download/video/15854157/",
-"https://www.pexels.com/download/video/34805558/",
-"https://www.pexels.com/download/video/17568064/"
-];
-let clipIndex=0;
-tourVideo.classList.add("is-loading");
-tourVideo.loop=false;
-tourVideo.addEventListener("loadeddata",()=>{tourVideo.classList.remove("is-loading");tourVideo.classList.add("is-playing");},{once:true});
-tourVideo.addEventListener("ended",()=>{
-clipIndex=(clipIndex+1)%tourClips.length;
-tourVideo.src=tourClips[clipIndex];
-tourVideo.load();
-tourVideo.play().catch(()=>{});
-});
-tourVideo.addEventListener("error",()=>{
-clipIndex++;
-if(clipIndex<tourClips.length){
-tourVideo.src=tourClips[clipIndex];
-tourVideo.load();
-tourVideo.play().catch(()=>{});
-}else{
-tourVideo.classList.remove("is-loading");
-tourVideo.style.display="none";
-}
-});
-tourVideo.play().catch(()=>{});
-}
-<script>
-(function(){
 const video=document.getElementById("hero-video");
-if(video){
+if(video && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const tourClips=[
+  "https://videos.pexels.com/video-files/40807486/40807486-hd_1920_1080_30fps.mp4",
+  "https://videos.pexels.com/video-files/34073714/34073714-hd_1920_1080_30fps.mp4",
+  "https://videos.pexels.com/video-files/35135695/35135695-hd_1920_1080_30fps.mp4",
+  "https://videos.pexels.com/video-files/36009534/36009534-hd_1920_1080_30fps.mp4"
+ ];
+ let clipIndex=0,failed=new Set(),switching=false;
+ video.pause();
+ video.removeAttribute("src");
+ video.querySelectorAll("source").forEach(source=>source.remove());
  video.muted=true;
  video.defaultMuted=true;
- video.loop=true;
+ video.autoplay=true;
+ video.loop=false;
  video.playsInline=true;
- const start=()=>video.play().catch(()=>{});
- video.addEventListener("canplay",start,{once:true});
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)start()});
- start();
+ video.setAttribute("playsinline","");
+ video.setAttribute("muted","");
+ video.preload="auto";
+ video.classList.add("is-loading");
+ const playClip=(index)=>{
+  if(failed.size>=tourClips.length){video.classList.remove("is-loading");return;}
+  clipIndex=index%tourClips.length;
+  video.src=tourClips[clipIndex];
+  video.load();
+  const attempt=video.play();
+  if(attempt && attempt.catch) attempt.catch(()=>{});
+ };
+ video.addEventListener("loadeddata",()=>{video.classList.remove("is-loading");video.classList.add("is-playing");},{once:true});
+ video.addEventListener("ended",()=>{if(!switching){switching=true;playClip(clipIndex+1);switching=false;}});
+ video.addEventListener("error",()=>{
+  failed.add(clipIndex);
+  if(failed.size<tourClips.length) playClip(clipIndex+1);
+ });
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden && video.paused) video.play().catch(()=>{});});
+ playClip(0);
 }
 let mode="buy",filter="all",intent="property";
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
