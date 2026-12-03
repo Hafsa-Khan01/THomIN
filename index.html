@@ -351,6 +351,67 @@ main section[id],#home,#discover,#discover-categories{scroll-margin-top:28px}
 }
 </style>
 
+
+<style id="thomin-mobile-menu-final">
+@media (max-width: 650px) {
+  header { position: relative !important; overflow: visible !important; z-index: 10000 !important; }
+  header .nav { position: static !important; }
+  header #navlinks {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-height: calc(100vh - 76px) !important;
+    overflow-y: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    padding: 10px 22px 18px !important;
+    margin: 0 !important;
+    background: rgba(255, 239, 247, .99) !important;
+    border-top: 1px solid rgba(168, 93, 130, .15) !important;
+    border-bottom: 1px solid #f3c5d9 !important;
+    box-shadow: 0 14px 28px rgba(45, 20, 40, .2) !important;
+    z-index: 10001 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  header #navlinks.open { display: flex !important; }
+  header #navlinks a {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 50px !important;
+    align-items: center !important;
+    padding: 10px 4px !important;
+    color: #92506f !important;
+    font-size: 14px !important;
+    text-shadow: none !important;
+    border-bottom: 1px solid rgba(168, 93, 130, .16) !important;
+    pointer-events: auto !important;
+  }
+  header #menu {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    z-index: 10002 !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    padding: 8px 12px !important;
+    color: #fff !important;
+    font-size: 27px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div class="topline">A considered way to find <span>·</span> your next place <span>·</span> Islamabad & beyond</div>
@@ -364,7 +425,7 @@ main section[id],#home,#discover,#discover-categories{scroll-margin-top:28px}
 </svg>
 <span class="brand-word">THomIN</span></a>
 <nav class="navlinks" id="navlinks"><a href="#homes">Buy</a><a href="#homes" data-rent>Rent</a><a href="#stays">Stays</a><a href="#areas">Explore areas</a><a href="#about">Our story</a><a href="#contact" style="color:#a65f88;font-weight:700">Contact</a></nav>
-<div class="navright"><a class="outline" href="#sell">List your property</a><a class="solid" href="#homes">Explore</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></div>
+<div class="navright"><a class="outline" href="#sell">List your property</a><a class="solid" href="#homes">Explore</a><button class="menu" id="menu" type="button" aria-label="Open navigation" aria-controls="navlinks" aria-expanded="false">☰</button></div>
 </div></header>
 <main>
 <section class="hero" id="home">
@@ -650,27 +711,46 @@ if(contactOpen) contactOpen.addEventListener("click",()=>openModal("property"));
 $("#modal-close").addEventListener("click",()=>modal.classList.remove("open"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
 $("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classList.remove("open");e.target.reset();toast("Demo enquiry preview complete — nothing was sent or stored.")});
-const menuButton=$("#menu"), mobileNav=$("#navlinks");
-if(menuButton&&mobileNav){
- menuButton.setAttribute("aria-controls","navlinks");
- menuButton.setAttribute("aria-expanded","false");
- menuButton.addEventListener("click",()=>{
-  const isOpen=mobileNav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded",String(isOpen));
-  menuButton.setAttribute("aria-label",isOpen?"Close navigation":"Open navigation");
-  menuButton.textContent=isOpen?"×":"☰";
- });
- mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
-  mobileNav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded","false");
-  menuButton.setAttribute("aria-label","Open navigation");
-  menuButton.textContent="☰";
- }));
-}
+// Mobile navigation is initialized in its own script after this main app script.
 // Let the browser handle ordinary in-page links natively. Native hash navigation
 // is more reliable on mobile browsers and preserves back/forward navigation.
 
 })();
 </script>
+
+<script id="thomin-mobile-menu-controller">
+(function () {
+  const button = document.getElementById("menu");
+  const nav = document.getElementById("navlinks");
+  if (!button || !nav || button.dataset.menuReady === "true") return;
+  button.dataset.menuReady = "true";
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    button.textContent = open ? "×" : "☰";
+  }
+
+  button.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    setMenu(!nav.classList.contains("open"));
+  });
+
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setMenu(false);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!nav.contains(event.target) && !button.contains(event.target)) setMenu(false);
+  });
+})();
+</script>
+
 </body>
 </html>
