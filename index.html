@@ -185,7 +185,7 @@ header{background:rgba(255,248,252,.12);backdrop-filter:blur(8px)}
 .search-panel{background:rgba(255,230,242,.64);border:1px solid rgba(255,255,255,.92);box-shadow:0 15px 42px rgba(123,64,97,.18),inset 0 1px #fff;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
 .tab{color:#81566f}
 .tab.active{background:linear-gradient(110deg,#f6bfd8,#e78ab9);color:#6b3f58;box-shadow:0 0 18px rgba(238,154,194,.35)}
-.search-fields{background:rgba(255,250,253,.97);border-color:#fff}
+.search-fields{background:rgba(255,250,253,.97);border-color:#fff;grid-template-columns:1.35fr 1fr 1fr auto}
 .field{border-color:#f0d4e3}.field input,.field select{color:#76566a}
 .search-btn{background:linear-gradient(110deg,#e99bc2,#f4bfd9);color:#70465d;box-shadow:0 4px 15px rgba(218,133,174,.25)}
 .search-note{color:#79566a}
@@ -471,7 +471,7 @@ body.thomin-modal-open { overflow: hidden !important; }
 <section class="container section" id="discover-categories"><div class="section-head"><div><div class="eyebrow">A place for every chapter</div><h2 class="heading">Find what feels right.</h2><p class="sub">Whether you're making a move or planning a pause, start with the kind of place you're looking for.</p></div></div>
 <div class="category-grid">
 <a class="category" href="#homes" data-category="House"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85" alt="Modern house"><div class="cat-copy"><small>Make it yours</small><h3>Homes for sale</h3></div></a>
-<a class="category" href="#homes" data-category="Apartment"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=85" alt="Bright apartment"><div class="cat-copy"><small>Settle in</small><h3>Rentals</h3></div></a>
+<a class="category" href="#homes" data-category="Apartment" data-rent><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=85" alt="Bright apartment"><div class="cat-copy"><small>Settle in</small><h3>Rentals</h3></div></a>
 <a class="category" href="#stays"><img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=90" alt="Private holiday villa"><div class="cat-copy"><small>Take a little time</small><h3>Farmhouse stays</h3></div></a>
 <a class="category" href="#stays"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=85" alt="Boutique hotel pool"><div class="cat-copy"><small>Stay awhile</small><h3>Hotels & retreats</h3></div></a>
 </div></section>
@@ -699,7 +699,7 @@ function applyFilters(){
  const stayMode=mode==="farmhouse"||mode==="hotel";let shown=0;
  cards.forEach(c=>{
   const locationMatch=!loc||c.dataset.location.toLowerCase().includes(loc);
-  const modeMatch=mode==="buy"?c.dataset.mode==="buy":mode==="rent"?c.dataset.mode==="rent":mode==="farmhouse"?c.dataset.type==="Farmhouse":mode==="hotel"?c.dataset.type==="Hotel"||c.dataset.type==="Serviced apartment":false;
+  const modeMatch=mode==="buy"?c.dataset.mode==="buy":mode==="rent"?c.dataset.mode==="rent":mode==="farmhouse"?(c.dataset.type==="Farmhouse"&&c.dataset.mode==="stay"):mode==="hotel"?(c.dataset.mode==="stay"&&(c.dataset.type==="Hotel"||c.dataset.type==="Serviced apartment")):false;
   const typeMatch=kind==="all"||c.dataset.type===kind;
   const budgetMatch=stayMode||budget==="all"||(budget==="1"?+c.dataset.price<1:budget==="3"?+c.dataset.price>=1&&+c.dataset.price<=3:budget==="5"?+c.dataset.price>3&&+c.dataset.price<=5:+c.dataset.price>5);
   const filterMatch=filter==="all"||c.dataset.type===filter;
@@ -709,7 +709,7 @@ function applyFilters(){
  $("#empty").style.display=shown?"none":"block";
  const resultsSection=stayMode?$("#stays"):$("#homes");
   resultsSection.scrollIntoView({behavior:"smooth",block:"start"});
- if(stayMode)toast("Sample stays only — live availability and booking are not connected.");
+ if(stayMode){if(!shown)toast("No sample stays match those filters. Try another location.");else toast("Sample stays only — live availability and booking are not connected.");}
 }
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $("#search").addEventListener("click",applyFilters);
