@@ -64,7 +64,7 @@ header{position:absolute;top:0;left:0;width:100%;height:104px;background:transpa
 @keyframes butterflyFlight{0%,100%{transform:translate(0,8px) rotate(-9deg)}45%{transform:translate(174px,-7px) rotate(12deg)}75%{transform:translate(174px,-2px) rotate(-4deg)}}
 .hero-inner h1{font:italic 500 clamp(38px,4.6vw,65px)/1.1 var(--serif);letter-spacing:0;max-width:780px;margin:28px 0 22px;color:#ffe1f4}
 .hero-inner p{font:400 19px/1.45 var(--serif);color:#f6e6f1;margin:0;max-width:560px}
-.search-wrap{z-index:5;margin-top:-385px;width:min(1000px,calc(100% - 48px))}
+.search-wrap{position:relative;z-index:20;margin-top:-385px;width:min(1000px,calc(100% - 48px));pointer-events:auto}.search-panel,.tabs,.tab,.search-fields,.search-fields>*{pointer-events:auto}.hero{z-index:0}.hero-video,.hero-fallback{pointer-events:none}
 .search-panel{background:rgba(71,42,78,.43);border:1px solid rgba(255,211,242,.58);border-radius:28px;padding:0 17px 15px;box-shadow:0 12px 42px #160b2390,inset 0 1px #fff5;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .tabs{border:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .tab{color:#fff;border-radius:24px;padding:17px 8px 14px;font:500 14px var(--serif)}
@@ -278,7 +278,7 @@ header .navlinks a:hover, header .navlinks a:focus-visible {
 <main>
 <section class="hero" id="home">
 <img class="hero-img hero-fallback" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" alt="" aria-hidden="true">
-<video class="hero-img hero-video" id="hero-video" src="./assets/videos/homes.mp4" data-clip="0" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" aria-label="Property tour featuring homes, communities, farmhouses and hotels"></video>
+<video class="hero-img hero-video is-active" id="hero-video" src="./assets/videos/homes.mp4" data-clip="0" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" aria-label="Property tour featuring homes, communities, farmhouses and hotels"></video>
 <video class="hero-img hero-video hero-video-next" id="hero-video-next" muted playsinline preload="auto" aria-hidden="true"></video>
 <div class="hero-shade"></div>
 <div class="container hero-inner">
@@ -471,6 +471,7 @@ function transition(){
 players.forEach((player,index)=>{
  player.addEventListener("ended",transition);
  player.addEventListener("error",()=>{
+  player.classList.remove("is-active");
   const i=clips.findIndex(src=>player.currentSrc.includes(src.split("/").pop()));
   if(i>=0) failed.add(i);
   player.dataset.clip="";
@@ -485,6 +486,14 @@ first.addEventListener("canplay",startFirst);
 window.setTimeout(()=>{
  delayElapsed=true;
  startFirst();
+ // If metadata or autoplay is delayed, keep the video surface visible and offer manual playback.
+ window.setTimeout(()=>{
+  if(!started){
+   first.classList.add("is-active");
+   first.controls=true;
+   first.setAttribute("aria-label","Play THomIN property tour video");
+  }
+ },5000);
 },START_DELAY);
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden){
