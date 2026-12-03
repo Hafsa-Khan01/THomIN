@@ -364,38 +364,63 @@ if(video){
   "./assets/videos/hotel.mp4"
  ];
  let clipIndex=0,failed=new Set(),switching=false;
- video.loop=false;
- video.muted=true;
- video.playsInline=true;
- video.setAttribute("muted","");
- video.setAttribute("playsinline","");
- video.pause();
- video.removeAttribute("src");
- video.querySelectorAll("source").forEach(source=>source.remove());
+ const nextVideo=document.createElement("video");
+ nextVideo.muted=true;
+ nextVideo.preload="auto";
+ nextVideo.playsInline=true;
+ const warmNext=(index)=>{
+  const nextIndex=index%tourClips.length;
+  if(failed.has(nextIndex)) return;
+  nextVideo.src=tourClips[nextIndex];
+  nextVideo.load();
+ };
  video.muted=true;
  video.defaultMuted=true;
  video.autoplay=true;
- video.loop=false;
  video.playsInline=true;
- video.setAttribute("playsinline","");
- video.setAttribute("muted","");
+ video.loop=false;
  video.preload="auto";
+ video.setAttribute("muted","");
+ video.setAttribute("playsinline","");
+ video.setAttribute("autoplay","");
  video.classList.add("is-loading");
  const playClip=(index)=>{
-  if(failed.size>=tourClips.length){video.classList.remove("is-loading","is-playing");video.pause();video.removeAttribute("src");video.load();return;}
+  if(failed.size>=tourClips.length){
+   video.classList.remove("is-loading","is-playing");
+   video.pause();
+   return;
+  }
   clipIndex=index%tourClips.length;
   video.src=tourClips[clipIndex];
   video.load();
-  const attempt=video.play();
-  if(attempt && attempt.catch) attempt.catch(()=>{});
+  video.playbackRate=1.18;
+  warmNext((clipIndex+1)%tourClips.length);
+  const startPlayback=()=>{
+   video.playbackRate=1.18;
+   video.play().catch(()=>{});
+  };
+  if(video.readyState>=2) startPlayback();
+  else video.addEventListener("canplay",startPlayback,{once:true});
  };
- video.addEventListener("loadeddata",()=>{video.classList.remove("is-loading");video.classList.add("is-playing");});
- video.addEventListener("ended",()=>{if(!switching){switching=true;playClip(clipIndex+1);switching=false;}});
+ video.addEventListener("loadeddata",()=>{
+  video.classList.remove("is-loading");
+  video.classList.add("is-playing");
+ });
+ video.addEventListener("play",()=>{video.playbackRate=1.18;});
+ video.addEventListener("ended",()=>{
+  if(!switching){
+   switching=true;
+   playClip((clipIndex+1)%tourClips.length);
+   switching=false;
+  }
+ });
  video.addEventListener("error",()=>{
   failed.add(clipIndex);
-  if(failed.size<tourClips.length) playClip(clipIndex+1);
+  if(failed.size<tourClips.length) playClip((clipIndex+1)%tourClips.length);
  });
- document.addEventListener("visibilitychange",()=>{if(!document.hidden && video.paused) video.play().catch(()=>{});});
+ document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&video.paused) video.play().catch(()=>{});
+ });
  playClip(0);
 }
 let mode="buy",filter="all",intent="property";
