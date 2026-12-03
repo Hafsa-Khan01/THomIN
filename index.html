@@ -722,15 +722,33 @@ $$("[data-area]").forEach(a=>a.addEventListener("click",()=>{$("#location").valu
 $$("[data-rent]").forEach(a=>a.addEventListener("click",()=>{setMode("rent");filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $$(".heart").forEach(b=>b.addEventListener("click",()=>{b.textContent=b.textContent==="♡"?"♥":"♡";b.style.color=b.textContent==="♥"?"#c94d91":"";toast("Saved for this visit only.")}));
 const modal=$("#modal");
-function openModal(which){intent=which;$("#modal-title").textContent=which==="stay"?"Plan a stay enquiry":which==="list"?"Tell us about your property":"Tell us what you're looking for.";$("#modal-desc").textContent="Demo only: this form does not send, save or process personal information.";$("#stay-dates").style.display=which==="stay"?"block":"none";modal.classList.add("open");$("#modal-name").focus()}
+let lastModalTrigger=null;
+function openModal(which){
+ intent=which;
+ lastModalTrigger=document.activeElement;
+ $("#modal-title").textContent=which==="stay"?"Plan a stay enquiry":which==="list"?"Tell us about your property":"Tell us what you're looking for.";
+ $("#modal-desc").textContent="Demo only: this form does not send, save or process personal information.";
+ $("#stay-dates").style.display=which==="stay"?"block":"none";
+ modal.classList.add("open");
+ modal.setAttribute("aria-hidden","false");
+ document.body.classList.add("thomin-modal-open");
+ window.setTimeout(()=>$("#modal-name").focus({preventScroll:true}),60);
+}
+function closeModal(){
+ modal.classList.remove("open");
+ modal.setAttribute("aria-hidden","true");
+ document.body.classList.remove("thomin-modal-open");
+ if(lastModalTrigger&&typeof lastModalTrigger.focus==="function") lastModalTrigger.focus({preventScroll:true});
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("open"))closeModal()});
 $("#stay-open").addEventListener("click",e=>{e.preventDefault();openModal("stay")});
 $$(".stay-enquire").forEach(b=>b.addEventListener("click",()=>openModal("stay")));
 $("#list-open").addEventListener("click",e=>{e.preventDefault();openModal("list")});
 const contactOpen=$("#contact-open");
 if(contactOpen) contactOpen.addEventListener("click",()=>openModal("property"));
-$("#modal-close").addEventListener("click",()=>modal.classList.remove("open"));
-modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
-$("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classList.remove("open");e.target.reset();toast("Demo enquiry preview complete — nothing was sent or stored.")});
+$("#modal-close").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+$("#modal-form").addEventListener("submit",e=>{e.preventDefault();if(!e.target.reportValidity())return;closeModal();e.target.reset();toast("Demo enquiry preview complete — nothing was sent or stored.")});
 // Mobile navigation is initialized in its own script after this main app script.
 // Let the browser handle ordinary in-page links natively. Native hash navigation
 // is more reliable on mobile browsers and preserves back/forward navigation.
@@ -773,40 +791,6 @@ $("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classLis
 </script>
 
 
-<script id="thomin-contact-modal-controller">
-(function () {
-  var trigger = document.getElementById("contact-open");
-  var modal = document.getElementById("modal");
-  var close = document.getElementById("modal-close");
-  var nameField = document.getElementById("modal-name");
-  if (!trigger || !modal || trigger.dataset.contactReady === "true") return;
-  trigger.dataset.contactReady = "true";
 
-  function openContact(event) {
-    if (event) event.preventDefault();
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("thomin-modal-open");
-    window.setTimeout(function () {
-      if (nameField) nameField.focus({ preventScroll: true });
-    }, 80);
-  }
-  function closeContact() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("thomin-modal-open");
-    trigger.focus({ preventScroll: true });
-  }
-  trigger.addEventListener("click", openContact, true);
-  if (close) close.addEventListener("click", closeContact);
-  modal.addEventListener("click", function (event) {
-    if (event.target === modal) closeContact();
-  });
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && modal.classList.contains("open")) closeContact();
-  });
-  modal.setAttribute("aria-hidden", modal.classList.contains("open") ? "false" : "true");
-})();
-</script>
 </body>
 </html>
