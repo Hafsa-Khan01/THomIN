@@ -367,19 +367,32 @@ const players=[
  document.getElementById("hero-video-next")
 ].filter(Boolean);
 if(players.length!==2) return;
-const clips=["./assets/videos/homes.mp4","./assets/videos/interior.mp4","./assets/videos/tropical.mp4","./assets/videos/farmhouse.mp4","./assets/videos/hotel.mp4"];
+
+const clips=[
+ "./assets/videos/homes.mp4",
+ "./assets/videos/interior.mp4",
+ "./assets/videos/tropical.mp4",
+ "./assets/videos/farmhouse.mp4",
+ "./assets/videos/hotel.mp4"
+];
 const failed=new Set();
-let active=0,clipIndex=0,switching=false,started=false;
+let active=0,clipIndex=0,switching=false,started=false,starting=false;
+let delayElapsed=false,startAttempts=0;
 const RATE=1.45;
+const START_DELAY=2000;
+
 players.forEach(player=>{
  player.muted=true;
  player.defaultMuted=true;
+ player.volume=0;
  player.playsInline=true;
  player.preload="auto";
  player.setAttribute("muted","");
  player.setAttribute("playsinline","");
- player.addEventListener("play",()=>{player.playbackRate=RATE;});
+ player.setAttribute("webkit-playsinline","");
+ player.addEventListener("play",()=>{player.muted=true;player.volume=0;player.playbackRate=RATE;});
 });
+
 function nextIndex(){
  for(let n=1;n<=clips.length;n++){
   const i=(clipIndex+n)%clips.length;
@@ -399,34 +412,27 @@ function warmNext(){
  const next=players[1-active],i=nextIndex();
  if(i>=0&&next.dataset.clip!==String(i)) loadClip(next,i);
 }
-let gestureRetryBound=false;
-function bindGestureRetry(){
- if(gestureRetryBound) return;
- gestureRetryBound=true;
- const retry=()=>{
-  if(!started&&players[0].readyState>=2){
-   startFirst();
-   if(started){
-    document.removeEventListener("pointerdown",retry);
-    document.removeEventListener("keydown",retry);
-   }
-  }
- };
- document.addEventListener("pointerdown",retry);
- document.addEventListener("keydown",retry);
-}
 function startFirst(){
- if(started||players[0].readyState<2) return;
  const first=players[0];
+ if(!delayElapsed||started||starting||first.readyState<2) return;
+ starting=true;
+ first.muted=true;
+ first.volume=0;
  first.playbackRate=RATE;
- first.play().then(()=>{
+ const attempt=first.play();
+ if(!attempt||typeof attempt.then!=="function"){
+  started=true;starting=false;first.classList.add("is-active");warmNext();return;
+ }
+ attempt.then(()=>{
   started=true;
+  starting=false;
   first.classList.add("is-active");
   warmNext();
  }).catch(()=>{
-  started=false;
-  first.classList.add("is-active");
-  bindGestureRetry();
+  starting=false;
+  startAttempts++;
+  // Retry automatically after buffering/policy settles; never wait for a click.
+  if(startAttempts<12) window.setTimeout(startFirst,750);
  });
 }
 function transition(){
@@ -436,10 +442,11 @@ function transition(){
  if(next.dataset.clip!==String(i)) loadClip(next,i);
  if(next.readyState<2){
   next.addEventListener("canplay",transition,{once:true});
-  next.addEventListener("error",()=>{failed.add(i);next.dataset.clip="";warmNext();},{once:true});
   return;
  }
  switching=true;
+ next.muted=true;
+ next.volume=0;
  next.playbackRate=RATE;
  next.play().then(()=>{
   next.classList.add("is-active");
@@ -472,14 +479,17 @@ const first=players[0];
 first.addEventListener("loadeddata",startFirst);
 first.addEventListener("canplay",startFirst);
 loadClip(first,0);
-if(first.readyState>=2) startFirst();
+window.setTimeout(()=>{
+ delayElapsed=true;
+ startFirst();
+},START_DELAY);
 document.addEventListener("visibilitychange",()=>{
  if(!document.hidden){
   const current=players[active];
-  if(current.paused) current.play().catch(()=>{});
+  if(started&&current.paused) current.play().catch(()=>{});
  }
 });
-})();;
+})();;;
 let mode="buy",filter="all",intent="property";
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const cards=$$(".listing[data-type]");
