@@ -450,7 +450,7 @@ body.thomin-modal-open { overflow: hidden !important; }
 <main>
 <section class="hero" id="home">
 <img class="hero-img hero-fallback" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" alt="" aria-hidden="true">
-<video class="hero-img hero-video is-active" id="hero-video" src="./assets/videos/hotel.mp4" data-clip="0" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" aria-label="Property tour featuring homes, communities, farmhouses and hotels"></video>
+<video class="hero-img hero-video is-active" id="hero-video" src="./assets/videos/interior.mp4" data-clip="0" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" aria-label="Property tour featuring homes, communities, farmhouses and hotels"></video>
 <video class="hero-img hero-video hero-video-next" id="hero-video-next" muted playsinline preload="auto" aria-hidden="true"></video>
 <div class="hero-shade"></div>
 <div class="container hero-inner">
@@ -541,16 +541,16 @@ const players=[
 if(players.length!==2) return;
 
 const clips=[
- "./assets/videos/hotel.mp4",
- "./assets/videos/homes.mp4",
  "./assets/videos/interior.mp4",
+ "./assets/videos/homes.mp4",
+ "./assets/videos/hotel.mp4",
  "./assets/videos/tropical.mp4",
  "./assets/videos/farmhouse.mp4"
 ];
 const failed=new Set();
 let active=0,clipIndex=0,switching=false,started=false,starting=false;
 let delayElapsed=false,startAttempts=0;
-const RATE=1.45;
+const RATE=0.85;
 const START_DELAY=2000;
 
 players.forEach(player=>{
