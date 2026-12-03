@@ -530,7 +530,7 @@ function setMode(next){
  $$(".tab").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
  const stayMode=mode==="farmhouse"||mode==="hotel";
  $("#kind-label").textContent=stayMode?(mode==="farmhouse"?"Farmhouse type":"Hotel type"):"Property type";
- $("#kind").innerHTML=stayMode?(mode==="farmhouse"?"<option value='all'>All farmhouses</option>":"<option value='all'>All hotels</option>"):"<option value='all'>All types</option><option>House</option><option>Apartment</option><option>Plot</option>";
+ $("#kind").innerHTML=stayMode?(mode==="farmhouse"?"<option value='all'>All farmhouses</option>":"<option value='all'>All hotels</option>"):"<option value='all'>All types</option><option>House</option><option>Apartment</option><option>Plot</option><option>Farmhouse</option>";
  $("#search-note").textContent=stayMode?"Sample farmhouse and hotel stays. Dates and availability are not live or bookable.":"Explore sample property listings across Islamabad and Rawalpindi. Prices are illustrative, not live market data.";
 }
 function applyFilters(){
@@ -551,6 +551,8 @@ function applyFilters(){
 }
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $("#search").addEventListener("click",applyFilters);
+// Apply search-bar selections immediately and scroll to their matching sample results.
+["location","kind","budget"].forEach(id=>$("#"+id).addEventListener("change",applyFilters));
 $("#location").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilters()}});
 $("#view-all")?.addEventListener("click",()=>{mode="buy";filter="all";setMode("buy");$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()});
 $$(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));applyFilters()}));
