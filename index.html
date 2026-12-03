@@ -268,8 +268,12 @@ header .navlinks a:hover, header .navlinks a:focus-visible {
 </style>
 
 <style id="thomin-section-scroll">
-html{scroll-behavior:smooth}
-main section[id],#home,#discover,#discover-categories{scroll-margin-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+main section[id],#home,#discover,#discover-categories{scroll-margin-top:28px}
+@media(max-width:650px){
+ html{scroll-padding-top:20px}
+ main section[id],#home,#discover,#discover-categories{scroll-margin-top:20px}
+}
 </style>
 
 </head>
@@ -573,16 +577,9 @@ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("o
 $("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classList.remove("open");e.target.reset();toast("Demo enquiry preview complete — nothing was sent or stored.")});
 $("#menu").addEventListener("click",()=>$("#navlinks").classList.toggle("open"));
 $$(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("#navlinks").classList.remove("open")));
-document.addEventListener("click",e=>{
- const link=e.target.closest('a[href^="#"]');
- if(!link||link.id==="stay-open"||link.id==="list-open")return;
- const targetId=link.getAttribute("href").slice(1);
- const target=document.getElementById(targetId);
- if(!target)return;
- e.preventDefault();
- if(window.location.hash!=="#"+targetId)history.pushState(null,"","#"+targetId);
- target.scrollIntoView({behavior:"smooth",block:"start"});
-});
+// Let the browser handle ordinary in-page links natively. Native hash navigation
+// is more reliable on mobile browsers and preserves back/forward navigation.
+
 })();
 </script>
 </body>
