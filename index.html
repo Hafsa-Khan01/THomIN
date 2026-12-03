@@ -757,6 +757,37 @@ $("#modal-form").addEventListener("submit",e=>{e.preventDefault();if(!e.target.r
 })();
 </script>
 
+
+<script id="thomin-contact-button-fallback">
+(function () {
+  // Independent click handler so the contact popup still works if the main app
+  // controller fails to initialize on desktop or mobile.
+  document.addEventListener("click", function (event) {
+    const trigger = event.target && event.target.closest("#contact-open");
+    if (!trigger) return;
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    const modal = document.getElementById("modal");
+    if (!modal) return;
+    const title = document.getElementById("modal-title");
+    const desc = document.getElementById("modal-desc");
+    const dates = document.getElementById("stay-dates");
+    if (title) title.textContent = "Tell us what you're looking for.";
+    if (desc) desc.textContent = "Demo only: this form does not send, save or process personal information.";
+    if (dates) dates.style.display = "none";
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("thomin-modal-open");
+    const name = document.getElementById("modal-name");
+    if (name) window.setTimeout(function () {
+      try { name.focus({ preventScroll: true }); } catch (_) { name.focus(); }
+    }, 80);
+  }, true);
+})();
+</script>
+
 <script id="thomin-mobile-menu-controller">
 (function () {
   const button = document.getElementById("menu");
