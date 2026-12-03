@@ -34,11 +34,16 @@ jobs:
             yt-dlp --impersonate chrome --extractor-args "generic:impersonate" --no-warnings --no-playlist -f "best[ext=mp4][height<=1080]/best[ext=mp4]/best" \
               --max-filesize 45M -o "assets/videos/${name}.%(ext)s" "$url"
           }
-          download_clip homes "https://www.pexels.com/video/aerial-view-of-residential-neighborhood-35921277/" || true
-          download_clip community "https://www.pexels.com/video/luxury-villa-aerial-view-in-premium-community-34805558/" || true
-          download_clip farmhouse "https://www.pexels.com/video/punjabi-old-farm-house-drone-footage-20119487/" || true
-          download_clip resort "https://www.pexels.com/video/a-drone-video-of-a-villa-resort-4407791/" || true
-          download_clip hotel "https://www.pexels.com/video/aerial-view-of-luxury-hotel-pool-on-sunny-day-36009534/" || true
+          # Keep the three existing hero clips untouched; add the two requested Pexels videos.
+          download_clip interior "https://www.pexels.com/video/video-of-a-house-interior-7578546/" 
+          download_clip tropical "https://www.pexels.com/video/modern-tropical-house-with-lush-garden-40808151/"
+          echo "Hero clip durations:"
+          for file in assets/videos/{homes,interior,tropical,farmhouse,hotel}.mp4; do
+            if [ -f "$file" ]; then
+              printf "%s: " "$(basename "$file")"
+              ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$file"
+            fi
+          done
           echo "Downloaded files:"
           find assets/videos -maxdepth 1 -type f -printf '%f %s bytes\n'
           test -n "$(find assets/videos -type f -name '*.mp4' -print -quit)"
