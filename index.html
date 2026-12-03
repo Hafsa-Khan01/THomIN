@@ -543,13 +543,13 @@ function applyFilters(){
  (stayMode?$("#stays"):$("#homes")).scrollIntoView({behavior:"smooth",block:"start"});
  if(stayMode)toast("Sample stays only — live availability and booking are not connected.");
 }
-$$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
+$$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $("#search").addEventListener("click",applyFilters);
 $("#location").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilters()}});
 $("#view-all")?.addEventListener("click",()=>{mode="buy";filter="all";setMode("buy");$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()});
 $$(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));applyFilters()}));
 $$("[data-category]").forEach(a=>a.addEventListener("click",()=>{filter=a.dataset.category;mode="buy";setMode("buy");$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));applyFilters();}));
-$$("[data-area]").forEach(a=>a.addEventListener("click",()=>{$("#location").value=a.dataset.area;mode="buy";setMode("buy");filter="all";$$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
+$$("[data-area]").forEach(a=>a.addEventListener("click",()=>{$("#location").value=a.dataset.area;mode="buy";setMode("buy");filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $$("[data-rent]").forEach(a=>a.addEventListener("click",()=>{setMode("rent");filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $$(".heart").forEach(b=>b.addEventListener("click",()=>{b.textContent=b.textContent==="♡"?"♥":"♡";b.style.color=b.textContent==="♥"?"#c94d91":"";toast("Saved for this visit only.")}));
 const modal=$("#modal");
