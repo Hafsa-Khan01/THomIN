@@ -235,6 +235,11 @@ header .navright .outline{padding:12px 20px;white-space:nowrap;font-size:11px}
 .hero .hero-video{opacity:0!important;transition:opacity 1.15s ease-in-out!important;will-change:opacity}
 .hero .hero-video.is-active{opacity:1!important}
 @media(prefers-reduced-motion:reduce){.hero .hero-video{transition:opacity .35s ease!important}}
+/* Keep every search control above the hero layer and directly interactive. */
+.search-wrap{position:relative!important;z-index:50!important;isolation:isolate;pointer-events:auto!important}
+.search-panel,.tabs,.tab,.search-fields,.search-fields .field,.search-fields input,.search-fields select,.search-btn{position:relative;pointer-events:auto!important}
+.tab,.search-btn,.search-fields select{cursor:pointer}
+.search-fields select{min-width:0;touch-action:manipulation}
 </style>
 <style id="contact-visibility-override">
 #contact.contact-section{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;min-height:250px!important;margin:0!important;padding:86px 0!important;background:linear-gradient(115deg,#f8eaf2,#eee3f0)!important;overflow:visible!important}
@@ -540,6 +545,7 @@ function applyFilters(){
 }
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $("#search").addEventListener("click",applyFilters);
+$("#location").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyFilters()}});
 $("#view-all")?.addEventListener("click",()=>{mode="buy";filter="all";setMode("buy");$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()});
 $$(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));applyFilters()}));
 $("[data-category]").forEach(a=>a.addEventListener("click",()=>{filter=a.dataset.category;mode="buy";setMode("buy");$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));applyFilters();}));
