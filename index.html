@@ -412,6 +412,26 @@ main section[id],#home,#discover,#discover-categories{scroll-margin-top:28px}
 }
 </style>
 
+
+<style id="thomin-contact-responsive-fix">
+#modal { z-index: 20000 !important; position: fixed !important; inset: 0 !important; display: none; align-items: center !important; justify-content: center !important; padding: 20px !important; overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+#modal.open { display: flex !important; }
+#modal .modal-card { position: relative !important; width: min(520px, 100%) !important; max-width: 100% !important; max-height: calc(100dvh - 40px) !important; overflow-y: auto !important; overscroll-behavior: contain; box-sizing: border-box !important; padding: clamp(20px, 4vw, 30px) !important; margin: auto !important; border-radius: 8px !important; }
+#modal .modal-form { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 13px !important; }
+#modal .modal-form .field { min-width: 0 !important; }
+#modal .modal-form input, #modal .modal-form textarea { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-height: 46px !important; font: inherit; }
+#modal .modal-form textarea { min-height: 110px !important; resize: vertical; }
+#modal .modal-form button { min-height: 48px !important; border-radius: 4px !important; }
+#modal .modal-close { z-index: 2 !important; min-width: 40px !important; min-height: 40px !important; }
+@media (max-width: 650px) {
+  #modal { align-items: center !important; padding: 12px !important; }
+  #modal .modal-card { width: 100% !important; max-height: calc(100dvh - 24px) !important; padding: 22px 18px !important; }
+  #modal .modal-form { grid-template-columns: minmax(0, 1fr) !important; gap: 11px !important; }
+  #modal .modal-form .wide { grid-column: 1 !important; }
+  #modal .modal-card h2 { font-size: 26px !important; line-height: 1.2 !important; }
+}
+body.thomin-modal-open { overflow: hidden !important; }
+</style>
 </head>
 <body>
 <div class="topline">A considered way to find <span>·</span> your next place <span>·</span> Islamabad & beyond</div>
@@ -752,5 +772,41 @@ $("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classLis
 })();
 </script>
 
+
+<script id="thomin-contact-modal-controller">
+(function () {
+  var trigger = document.getElementById("contact-open");
+  var modal = document.getElementById("modal");
+  var close = document.getElementById("modal-close");
+  var nameField = document.getElementById("modal-name");
+  if (!trigger || !modal || trigger.dataset.contactReady === "true") return;
+  trigger.dataset.contactReady = "true";
+
+  function openContact(event) {
+    if (event) event.preventDefault();
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("thomin-modal-open");
+    window.setTimeout(function () {
+      if (nameField) nameField.focus({ preventScroll: true });
+    }, 80);
+  }
+  function closeContact() {
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("thomin-modal-open");
+    trigger.focus({ preventScroll: true });
+  }
+  trigger.addEventListener("click", openContact, true);
+  if (close) close.addEventListener("click", closeContact);
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) closeContact();
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && modal.classList.contains("open")) closeContact();
+  });
+  modal.setAttribute("aria-hidden", modal.classList.contains("open") ? "false" : "true");
+})();
+</script>
 </body>
 </html>
