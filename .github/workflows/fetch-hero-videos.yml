@@ -65,8 +65,8 @@ jobs:
           test -s assets/videos/interior.mp4 && test -s assets/videos/tropical.mp4
       - name: Commit downloaded clips
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "Hafsa Khan"
+          git config user.email "hf857707@gmail.com"
           git add assets/videos
           git diff --cached --quiet && exit 0
           git commit -m "Add free stock footage for THomIN hero"
