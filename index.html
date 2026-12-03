@@ -546,7 +546,8 @@ function applyFilters(){
   c.style.display=visible?"":"none";if(visible)shown++;
  });
  $("#empty").style.display=shown?"none":"block";
- (stayMode?$("#stays"):$("#homes")).scrollIntoView({behavior:"smooth",block:"start"});
+ const resultsSection=stayMode?$("#stays"):$("#homes");
+  resultsSection.scrollIntoView({behavior:"smooth",block:"start"});
  if(stayMode)toast("Sample stays only — live availability and booking are not connected.");
 }
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
