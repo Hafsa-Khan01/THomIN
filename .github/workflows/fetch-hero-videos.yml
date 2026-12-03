@@ -39,7 +39,7 @@ jobs:
           download_clip tropical "https://www.pexels.com/video/modern-tropical-house-with-lush-garden-40808151/" || {
             echo "Pexels page blocked; trying its direct MP4 CDN file."
             curl -fL --retry 2 -A "Mozilla/5.0" -e "https://www.pexels.com/" \
-              "https://videos.pexels.com/video-files/17436667/17436667-hd_1920_1080_30fps.mp4" \
+              "https://videos.pexels.com/video-files/17436667/17436667_1920_1080_30fps.mp4" \
               -o assets/videos/tropical.mp4 || true
           }
           echo "Hero clip durations:"
