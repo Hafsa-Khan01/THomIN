@@ -30,6 +30,7 @@ footer{background:#f4f3ed;padding:48px 0 22px}.footer-top{display:grid;grid-temp
 @media(max-width:900px){.navlinks{gap:18px}.navlinks a{font-size:11px}.search-fields{grid-template-columns:1fr 1fr}.search-btn{width:100%}.category-grid{grid-template-columns:repeat(2,1fr)}.listing-grid{grid-template-columns:repeat(2,1fr)}.areas{grid-template-columns:repeat(2,1fr)}.about{gap:40px}.footer-top{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.container{width:calc(100% - 36px)}.topline{font-size:8px;letter-spacing:1px}.topline span{margin:0 4px}header{height:68px}.logo{font-size:26px}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:19px}.navlinks.open{display:flex}.menu{display:block}.navright .outline{display:none}.navright .solid{padding:10px 13px;font-size:10px}.hero{height:680px;min-height:0}.hero-img{object-position:60% center}.hero:after{background:linear-gradient(90deg,#17251fd9,#17251f63 75%,#17251f26)}.hero-inner{padding-bottom:35px}.hero h1{font-size:54px}.hero p{font-size:12px;max-width:320px}.search-wrap{margin-top:-42px}.search-panel{padding:0 15px 17px}.tabs{margin-bottom:17px}.tab{padding:17px 15px 14px;font-size:11px}.search-fields{grid-template-columns:1fr 1fr;gap:12px}.search-fields .field:first-child{grid-column:1/-1}.search-btn{grid-column:1/-1}.field input,.field select{padding:12px 10px}.section,.featured,.stays{padding-top:70px}.section-head{display:block}.section-head .text-link{display:inline-block;margin-top:20px}.heading{font-size:35px}.category-grid{gap:10px}.category{height:205px}.cat-copy{left:13px;bottom:14px}.cat-copy h3{font-size:21px}.cat-copy small{font-size:8px}.listing-grid{grid-template-columns:1fr;gap:15px}.listing-photo{height:235px}.area-section{margin-top:70px;padding:70px 0}.areas{gap:8px}.area{padding:15px 12px}.area strong{font-size:15px}.area small{font-size:9px}.stay-feature{grid-template-columns:1fr}.stay-image{min-height:260px;height:260px}.stay-copy{padding:35px 25px}.stay-copy h2{font-size:35px}.sell{padding:52px 0}.sell-inner{align-items:flex-start;flex-direction:column}.sell h2{font-size:32px}.about{padding:70px 0;grid-template-columns:1fr;gap:18px}.values{gap:12px}.value strong{font-size:16px}.value small{font-size:9px}.footer-top{grid-template-columns:1fr 1fr;gap:28px}.footer-brand{grid-column:1/-1}.footer-bottom{flex-direction:column;gap:9px}.modal-form{grid-template-columns:1fr}.modal-form .wide{grid-column:1}.modal-card{padding:24px}.toast{width:calc(100% - 32px);text-align:center}}
 
+ .listing{cursor:pointer}.listing:focus-visible{outline:2px solid #e6a9d0;outline-offset:4px}
 /* THomIN reference look — twilight plum, rose glass and butterfly motion */
 :root{--ink:#382b3d;--muted:#a99aa9;--paper:#21172a;--white:#fff;--line:#e8cde5;--green:#63365f;--sage:#f3e7f1;--gold:#e6a9d0;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",sans-serif}
 body{background:#21172a;color:#fff}
@@ -504,7 +505,14 @@ document.addEventListener("visibilitychange",()=>{
 })();;;
 let mode="buy",filter="all",intent="property";
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
-const cards=$$(".listing[data-type]");
+const cards=$(".listing[data-type]");
+// Make each sample listing open its matching demo enquiry; keep nested controls independent.
+cards.forEach(card=>{
+ card.setAttribute("role","link");card.setAttribute("tabindex","0");
+ const openCard=()=>{const title=card.querySelector("h3")?.textContent?.trim()||"this listing";openModal("property");$("#modal-message").value="I am interested in: "+title;};
+ card.addEventListener("click",e=>{if(e.target.closest("button,a"))return;openCard()});
+ card.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target===card){e.preventDefault();openCard()}});
+});
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2800)}
 function setMode(next){
  mode=next;
@@ -532,10 +540,11 @@ function applyFilters(){
 }
 $$(".tab").forEach(b=>b.addEventListener("click",()=>{setMode(b.dataset.mode);filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $("#search").addEventListener("click",applyFilters);
+$("#view-all")?.addEventListener("click",()=>{mode="buy";filter="all";setMode("buy");$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()});
 $$(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;$$(".filter").forEach(x=>x.classList.toggle("active",x===b));applyFilters()}));
-$$("[data-category]").forEach(a=>a.addEventListener("click",()=>{filter=a.dataset.category;mode="buy";setMode("buy");$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));}));
+$("[data-category]").forEach(a=>a.addEventListener("click",()=>{filter=a.dataset.category;mode="buy";setMode("buy");$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));applyFilters();}));
 $$("[data-area]").forEach(a=>a.addEventListener("click",()=>{$("#location").value=a.dataset.area;mode="buy";setMode("buy");filter="all";$$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
-$$("[data-rent]").forEach(a=>a.addEventListener("click",()=>{setMode("rent")}));
+$("[data-rent]").forEach(a=>a.addEventListener("click",()=>{setMode("rent");filter="all";$(".filter").forEach(x=>x.classList.toggle("active",x.dataset.filter==="all"));applyFilters()}));
 $$(".heart").forEach(b=>b.addEventListener("click",()=>{b.textContent=b.textContent==="♡"?"♥":"♡";b.style.color=b.textContent==="♥"?"#c94d91":"";toast("Saved for this visit only.")}));
 const modal=$("#modal");
 function openModal(which){intent=which;$("#modal-title").textContent=which==="stay"?"Plan a stay enquiry":which==="list"?"Tell us about your property":"Tell us what you're looking for.";$("#modal-desc").textContent="Demo only: this form does not send, save or process personal information.";$("#stay-dates").style.display=which==="stay"?"block":"none";modal.classList.add("open");$("#modal-name").focus()}
