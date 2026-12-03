@@ -431,7 +431,9 @@ function startFirst(){
  }).catch(()=>{
   starting=false;
   startAttempts++;
-  // Retry automatically after buffering/policy settles; never wait for a click.
+  // Keep the poster visible and expose native playback controls if autoplay is blocked.
+  first.classList.add("is-active");
+  first.controls=true;
   if(startAttempts<12) window.setTimeout(startFirst,750);
  });
 }
@@ -476,6 +478,7 @@ players.forEach((player,index)=>{
  });
 });
 const first=players[0];
+first.addEventListener("playing",()=>{first.classList.add("is-active");first.controls=false;});
 first.addEventListener("loadeddata",startFirst);
 first.addEventListener("canplay",startFirst);
 // First clip is declared in HTML so the browser can preload and autoplay it immediately.
