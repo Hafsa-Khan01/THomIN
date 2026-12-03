@@ -399,17 +399,34 @@ function warmNext(){
  const next=players[1-active],i=nextIndex();
  if(i>=0&&next.dataset.clip!==String(i)) loadClip(next,i);
 }
+let gestureRetryBound=false;
+function bindGestureRetry(){
+ if(gestureRetryBound) return;
+ gestureRetryBound=true;
+ const retry=()=>{
+  if(!started&&players[0].readyState>=2){
+   startFirst();
+   if(started){
+    document.removeEventListener("pointerdown",retry);
+    document.removeEventListener("keydown",retry);
+   }
+  }
+ };
+ document.addEventListener("pointerdown",retry);
+ document.addEventListener("keydown",retry);
+}
 function startFirst(){
  if(started||players[0].readyState<2) return;
- started=true;
  const first=players[0];
  first.playbackRate=RATE;
  first.play().then(()=>{
+  started=true;
   first.classList.add("is-active");
   warmNext();
  }).catch(()=>{
-  // If autoplay is restricted, keep the poster visible rather than a blank hero.
+  started=false;
   first.classList.add("is-active");
+  bindGestureRetry();
  });
 }
 function transition(){
