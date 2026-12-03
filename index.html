@@ -386,7 +386,13 @@ if(players.length===2){
   player.load();
   player.playbackRate=1.08;
  };
- const nextClipIndex=()=> (clipIndex+1)%clips.length;
+ const nextClipIndex=()=>{
+  for(let step=1;step<=clips.length;step++){
+   const candidate=(clipIndex+step)%clips.length;
+   if(!failed.has(candidate)) return candidate;
+  }
+  return clipIndex;
+ };
  const warmNext=()=>{
   const next=players[1-active];
   const index=nextClipIndex();
@@ -441,14 +447,18 @@ if(players.length===2){
  },{once:true});
  players.forEach(player=>{
   player.addEventListener("play",()=>{player.playbackRate=1.08;});
-  player.addEventListener("timeupdate",()=>{
-   if(player===players[active]&&Number.isFinite(player.duration)&&player.duration-player.currentTime<=1.25) beginTransition();
-  });
+  // Wait for the current clip to finish completely before switching.
   player.addEventListener("ended",beginTransition);
   player.addEventListener("error",()=>{
-   const index=clips.indexOf(player.currentSrc.split("/").pop());
+   const index=clips.findIndex(src=>player.currentSrc.includes(src.split("/").pop()));
    if(index>=0) failed.add(index);
-   if(player===players[active]&&failed.size<clips.length) beginTransition();
+   if(player===players[1-active]){
+    player.dataset.clip="";
+    clipIndex=index>=0?index:clipIndex;
+    warmNext();
+   }else if(player===players[active]&&failed.size<clips.length){
+    beginTransition();
+   }
   });
  });
  document.addEventListener("visibilitychange",()=>{
