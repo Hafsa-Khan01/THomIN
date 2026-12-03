@@ -35,12 +35,23 @@ jobs:
               --max-filesize 45M -o "assets/videos/${name}.%(ext)s" "$url"
           }
           # Keep the three existing hero clips untouched; add the two requested Pexels videos.
-          download_clip interior "https://www.pexels.com/video/video-of-a-house-interior-7578546/" 
+          download_clip interior "https://www.pexels.com/video/video-of-a-house-interior-7578546/" || {
+            echo "Trying direct interior MP4 endpoints."
+            for url in \
+              "https://www.pexels.com/download/video/7578546/" \
+              "https://videos.pexels.com/video-files/7578546/7578546-uhd_3840_2160_30fps.mp4"; do
+              curl -fL --retry 1 -A "Mozilla/5.0" -e "https://www.pexels.com/" "$url" -o assets/videos/interior.mp4 && break || true
+            done
+          }
           download_clip tropical "https://www.pexels.com/video/modern-tropical-house-with-lush-garden-40808151/" || {
-            echo "Pexels page blocked; trying its direct MP4 CDN file."
-            curl -fL --retry 2 -A "Mozilla/5.0" -e "https://www.pexels.com/" \
+            echo "Trying direct tropical MP4 endpoints."
+            for url in \
+              "https://www.pexels.com/download/video/40808151/" \
+              "https://videos.pexels.com/video-files/40808151/40808151-hd_1920_1080_30fps.mp4" \
               "https://videos.pexels.com/video-files/17436667/17436667_1920_1080_30fps.mp4" \
-              -o assets/videos/tropical.mp4 || true
+              "https://videos.pexels.com/video-files/17436667/17436667-hd_1920_1080_30fps.mp4"; do
+              curl -fL --retry 1 -A "Mozilla/5.0" -e "https://www.pexels.com/" "$url" -o assets/videos/tropical.mp4 && break || true
+            done
           }
           echo "Hero clip durations:"
           for file in assets/videos/{homes,interior,tropical,farmhouse,hotel}.mp4; do
@@ -51,7 +62,7 @@ jobs:
           done
           echo "Downloaded files:"
           find assets/videos -maxdepth 1 -type f -printf '%f %s bytes\n'
-          test -s assets/videos/interior.mp4
+          test -s assets/videos/interior.mp4 && test -s assets/videos/tropical.mp4
       - name: Commit downloaded clips
         run: |
           git config user.name "github-actions[bot]"
