@@ -433,13 +433,6 @@ main section[id],#home,#discover,#discover-categories{scroll-margin-top:28px}
 body.thomin-modal-open { overflow: hidden !important; }
 </style>
 
-<style id="thomin-header-strong-typography">
-header .brand-word{font-weight:900!important;letter-spacing:.035em!important;-webkit-text-stroke:.35px currentColor}
-header .navlinks a{font-weight:750!important;letter-spacing:.005em!important}
-header .navright a.outline{font-weight:850!important;letter-spacing:.01em!important;border-width:2px!important}
-header .navright a.solid{font-weight:850!important;letter-spacing:.015em!important}
-@media(max-width:900px){header .navlinks a{font-weight:750!important}}
-</style>
 </head>
 <body>
 <div class="topline">A considered way to find <span>·</span> your next place <span>·</span> Islamabad & beyond</div>
@@ -558,7 +551,7 @@ const clips=[
 const failed=new Set();
 let active=0,clipIndex=0,switching=false,started=false,starting=false;
 let delayElapsed=false,startAttempts=0;
-const RATE=1.75;
+const RATE=2.0;
 const START_DELAY=2000;
 
 players.forEach(player=>{
