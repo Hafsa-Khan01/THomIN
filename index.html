@@ -530,7 +530,8 @@ function openModal(which){intent=which;$("#modal-title").textContent=which==="st
 $("#stay-open").addEventListener("click",e=>{e.preventDefault();openModal("stay")});
 $$(".stay-enquire").forEach(b=>b.addEventListener("click",()=>openModal("stay")));
 $("#list-open").addEventListener("click",e=>{e.preventDefault();openModal("list")});
-$("#contact-open").addEventListener("click",()=>openModal("property"));
+const contactOpen=$("#contact-open");
+if(contactOpen) contactOpen.addEventListener("click",()=>openModal("property"));
 $("#modal-close").addEventListener("click",()=>modal.classList.remove("open"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
 $("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classList.remove("open");e.target.reset();toast("Demo enquiry preview complete — nothing was sent or stored.")});
