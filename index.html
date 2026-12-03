@@ -572,7 +572,7 @@ $("#modal-close").addEventListener("click",()=>modal.classList.remove("open"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
 $("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classList.remove("open");e.target.reset();toast("Demo enquiry preview complete — nothing was sent or stored.")});
 $("#menu").addEventListener("click",()=>$("#navlinks").classList.toggle("open"));
-$(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("#navlinks").classList.remove("open")));
+$$(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("#navlinks").classList.remove("open")));
 document.addEventListener("click",e=>{
  const link=e.target.closest('a[href^="#"]');
  if(!link||link.id==="stay-open"||link.id==="list-open")return;
