@@ -2,14 +2,19 @@
 
 **Find Your Place. Feel at Home.**
 
-THomIN is a modern real estate property discovery website designed to make exploring homes and stays feel simple, welcoming, and effortless.
+THomIN is a front-end real estate and hospitality discovery concept created to demonstrate how people could explore homes, rental properties, neighbourhoods, and short-stay options through one welcoming website.
 
-## Explore
+## Project Purpose
 
-- **Buy & Rent** — discover spaces that match your lifestyle.
-- **Stays** — explore places for a relaxing getaway.
-- **Property Details** — browse imagery and key information in one place.
-- **Responsive Experience** — enjoy the website across desktop and mobile screens.
+The purpose of THomIN is to present a sample digital experience for discovering property and stay options, with a focus on clear browsing, visual storytelling, and a responsive layout. The project is a portfolio/demo concept — it is not a live estate agency, booking service, or transaction platform.
+
+## What You Can Explore
+
+- **Buy & Sell** — browse illustrative property listings.
+- **Rent** — explore sample rental options.
+- **Farmhouse Stays & Hotels** — view sample hospitality and getaway concepts.
+- **Neighbourhoods** — explore selected areas around Islamabad and Rawalpindi.
+- **Enquiry UI** — preview front-end enquiry forms; submissions are not sent or stored.
 
 ## Live Website
 
@@ -22,9 +27,9 @@ THomIN is a modern real estate property discovery website designed to make explo
 - JavaScript
 - GitHub Pages
 
-## About the Project
+## Project Notes
 
-THomIN is a front-end real estate website concept focused on clean presentation, intuitive browsing, and a calm visual experience.
+All property listings, prices, and availability shown on the website are illustrative. Search and enquiry interactions are front-end demonstrations and are not connected to a live database, payment system, property inventory, or booking provider.
 
 ---
 
