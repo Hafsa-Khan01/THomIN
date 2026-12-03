@@ -229,6 +229,11 @@ header .navright .outline{padding:12px 20px;white-space:nowrap;font-size:11px}
 @media(max-width:900px){header .nav{gap:14px}header .navlinks{gap:13px}header .navlinks a{font-size:11px}header .brand-word{font-size:30px}header .brand-butterfly{width:37px;height:37px}}
 @media(max-width:650px){header{height:76px!important}header .nav{min-height:76px;width:calc(100% - 32px)}header .navlinks{display:none}header .navright .outline{display:none}header .menu{display:block;color:#fff;font-size:25px;padding:7px 9px}header .brand-word{font-size:28px}header .brand-butterfly{width:34px;height:34px}}
 
+
+/* Smooth, buffered hero-video handoff */
+.hero .hero-video{opacity:0!important;transition:opacity 1.15s ease-in-out!important;will-change:opacity}
+.hero .hero-video.is-active{opacity:1!important}
+@media(prefers-reduced-motion:reduce){.hero .hero-video{transition:opacity .35s ease!important}}
 </style>
 <style id="contact-visibility-override">
 #contact.contact-section{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;min-height:250px!important;margin:0!important;padding:86px 0!important;background:linear-gradient(115deg,#f8eaf2,#eee3f0)!important;overflow:visible!important}
@@ -274,6 +279,7 @@ header .navlinks a:hover, header .navlinks a:focus-visible {
 <section class="hero" id="home">
 <img class="hero-img hero-fallback" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" alt="" aria-hidden="true">
 <video class="hero-img hero-video" id="hero-video" autoplay muted playsinline preload="auto" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=2200&amp;q=90" aria-label="Property tour featuring homes, communities, farmhouses and hotels"></video>
+<video class="hero-img hero-video hero-video-next" id="hero-video-next" muted playsinline preload="auto" aria-hidden="true"></video>
 <div class="hero-shade"></div>
 <div class="container hero-inner">
 <h1>Find Your Place. <em>Feel at Home.</em></h1>
@@ -356,73 +362,103 @@ header .navlinks a:hover, header .navlinks a:focus-visible {
 <div class="toast" id="toast" role="status"></div>
 <script>
 (function(){
-const video=document.getElementById("hero-video");
-if(video){
- const tourClips=[
-  "./assets/videos/homes.mp4",
-  "./assets/videos/farmhouse.mp4",
-  "./assets/videos/hotel.mp4"
- ];
- let clipIndex=0,failed=new Set(),switching=false;
- const nextVideo=document.createElement("video");
- nextVideo.muted=true;
- nextVideo.preload="auto";
- nextVideo.playsInline=true;
- const warmNext=(index)=>{
-  const nextIndex=index%tourClips.length;
-  if(failed.has(nextIndex)) return;
-  nextVideo.src=tourClips[nextIndex];
-  nextVideo.load();
+const players=[
+ document.getElementById("hero-video"),
+ document.getElementById("hero-video-next")
+].filter(Boolean);
+if(players.length===2){
+ const clips=["./assets/videos/homes.mp4","./assets/videos/farmhouse.mp4","./assets/videos/hotel.mp4"];
+ const failed=new Set();
+ let active=0,clipIndex=0,switching=false,waitingForNext=false;
+ players.forEach(player=>{
+  player.muted=true;
+  player.defaultMuted=true;
+  player.playsInline=true;
+  player.preload="auto";
+  player.setAttribute("muted","");
+  player.setAttribute("playsinline","");
+ });
+ const prepare=(player,index)=>{
+  if(failed.has(index)) return;
+  player.pause();
+  player.classList.remove("is-active");
+  player.src=clips[index];
+  player.load();
+  player.playbackRate=1.08;
  };
- video.muted=true;
- video.defaultMuted=true;
- video.autoplay=true;
- video.playsInline=true;
- video.loop=false;
- video.preload="auto";
- video.setAttribute("muted","");
- video.setAttribute("playsinline","");
- video.setAttribute("autoplay","");
- video.classList.add("is-loading");
- const playClip=(index)=>{
-  if(failed.size>=tourClips.length){
-   video.classList.remove("is-loading","is-playing");
-   video.pause();
+ const nextClipIndex=()=> (clipIndex+1)%clips.length;
+ const warmNext=()=>{
+  const next=players[1-active];
+  const index=nextClipIndex();
+  if(!failed.has(index)&&next.dataset.clip!==String(index)){
+   next.dataset.clip=String(index);
+   prepare(next,index);
+  }
+ };
+ const beginTransition=()=>{
+  if(switching) return;
+  const next=players[1-active];
+  const index=nextClipIndex();
+  if(failed.has(index)){clipIndex=index;warmNext();return;}
+  if(next.readyState<3){
+   if(!waitingForNext){
+    waitingForNext=true;
+    next.addEventListener("canplay",()=>{
+     waitingForNext=false;
+     beginTransition();
+    },{once:true});
+   }
    return;
   }
-  clipIndex=index%tourClips.length;
-  video.src=tourClips[clipIndex];
-  video.load();
-  video.playbackRate=1.18;
-  warmNext((clipIndex+1)%tourClips.length);
-  const startPlayback=()=>{
-   video.playbackRate=1.18;
-   video.play().catch(()=>{});
-  };
-  if(video.readyState>=2) startPlayback();
-  else video.addEventListener("canplay",startPlayback,{once:true});
- };
- video.addEventListener("loadeddata",()=>{
-  video.classList.remove("is-loading");
-  video.classList.add("is-playing");
- });
- video.addEventListener("play",()=>{video.playbackRate=1.18;});
- video.addEventListener("ended",()=>{
-  if(!switching){
-   switching=true;
-   playClip((clipIndex+1)%tourClips.length);
+  switching=true;
+  next.playbackRate=1.08;
+  next.play().then(()=>{
+   next.classList.add("is-active");
+   const previous=players[active];
+   previous.classList.remove("is-active");
+   window.setTimeout(()=>{
+    previous.pause();
+    active=1-active;
+    clipIndex=index;
+    switching=false;
+    warmNext();
+   },1200);
+  }).catch(()=>{
    switching=false;
-  }
- });
- video.addEventListener("error",()=>{
-  failed.add(clipIndex);
-  if(failed.size<tourClips.length) playClip((clipIndex+1)%tourClips.length);
+   next.addEventListener("canplay",beginTransition,{once:true});
+  });
+ };
+ const first=players[0];
+ first.dataset.clip="0";
+ first.src=clips[0];
+ first.load();
+ first.addEventListener("canplay",()=>{
+  first.playbackRate=1.08;
+  first.play().then(()=>{
+   first.classList.add("is-active");
+   warmNext();
+  }).catch(()=>{});
+ },{once:true});
+ players.forEach(player=>{
+  player.addEventListener("play",()=>{player.playbackRate=1.08;});
+  player.addEventListener("timeupdate",()=>{
+   if(player===players[active]&&Number.isFinite(player.duration)&&player.duration-player.currentTime<=1.25) beginTransition();
+  });
+  player.addEventListener("ended",beginTransition);
+  player.addEventListener("error",()=>{
+   const index=clips.indexOf(player.currentSrc.split("/").pop());
+   if(index>=0) failed.add(index);
+   if(player===players[active]&&failed.size<clips.length) beginTransition();
+  });
  });
  document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden&&video.paused) video.play().catch(()=>{});
+  if(!document.hidden){
+   const current=players[active];
+   if(current.paused) current.play().catch(()=>{});
+  }
  });
- playClip(0);
 }
+})();
 let mode="buy",filter="all",intent="property";
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const cards=$$(".listing[data-type]");
