@@ -241,6 +241,58 @@ header .navright .outline{padding:12px 20px;white-space:nowrap;font-size:11px}
 .tab,.search-btn,.search-fields select{cursor:pointer}
 .search-fields select{min-width:0;touch-action:manipulation}
 </style>
+<style id="thomin-clickable-navigation">
+/* Keep the complete navigation layer above hero/search overlays. */
+header{
+ position:relative!important;
+ z-index:1000!important;
+ pointer-events:auto!important;
+}
+header .nav,
+header .brand-logo,
+header .navlinks,
+header .navlinks a,
+header .navright,
+header .navright a,
+header .menu{
+ pointer-events:auto!important;
+}
+header .navlinks{z-index:1001!important}
+header .navlinks a{
+ display:inline-flex;
+ align-items:center;
+ min-height:42px;
+ cursor:pointer!important;
+ touch-action:manipulation;
+ position:relative;
+ z-index:1002;
+}
+header .menu{
+ position:relative!important;
+ z-index:1003!important;
+ min-width:44px;
+ min-height:44px;
+ cursor:pointer!important;
+ touch-action:manipulation;
+}
+@media(max-width:650px){
+ header .navlinks.open{
+  display:flex!important;
+  position:absolute!important;
+  z-index:1002!important;
+  top:76px!important;
+  left:0!important;
+  right:0!important;
+  padding:18px 22px!important;
+  pointer-events:auto!important;
+ }
+ header .navlinks.open a{
+  width:100%;
+  min-height:44px;
+  pointer-events:auto!important;
+ }
+}
+</style>
 <style id="contact-visibility-override">
 #contact.contact-section{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:2!important;width:100%!important;min-height:250px!important;margin:0!important;padding:86px 0!important;background:linear-gradient(115deg,#f8eaf2,#eee3f0)!important;overflow:visible!important}
 #contact .contact-inner{display:grid!important;grid-template-columns:1.2fr .8fr!important;gap:40px!important;align-items:center!important;max-width:1240px!important;margin:0 auto!important;padding:0 32px!important}
@@ -575,8 +627,23 @@ if(contactOpen) contactOpen.addEventListener("click",()=>openModal("property"));
 $("#modal-close").addEventListener("click",()=>modal.classList.remove("open"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
 $("#modal-form").addEventListener("submit",e=>{e.preventDefault();modal.classList.remove("open");e.target.reset();toast("Demo enquiry preview complete — nothing was sent or stored.")});
-$("#menu").addEventListener("click",()=>$("#navlinks").classList.toggle("open"));
-$$(".navlinks a").forEach(a=>a.addEventListener("click",()=>$("#navlinks").classList.remove("open")));
+const menuButton=$("#menu"), mobileNav=$("#navlinks");
+if(menuButton&&mobileNav){
+ menuButton.setAttribute("aria-controls","navlinks");
+ menuButton.setAttribute("aria-expanded","false");
+ menuButton.addEventListener("click",()=>{
+  const isOpen=mobileNav.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(isOpen));
+  menuButton.setAttribute("aria-label",isOpen?"Close navigation":"Open navigation");
+  menuButton.textContent=isOpen?"×":"☰";
+ });
+ mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+  mobileNav.classList.remove("open");
+  menuButton.setAttribute("aria-expanded","false");
+  menuButton.setAttribute("aria-label","Open navigation");
+  menuButton.textContent="☰";
+ }));
+}
 // Let the browser handle ordinary in-page links natively. Native hash navigation
 // is more reliable on mobile browsers and preserves back/forward navigation.
 
