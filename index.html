@@ -366,109 +366,103 @@ const players=[
  document.getElementById("hero-video"),
  document.getElementById("hero-video-next")
 ].filter(Boolean);
-if(players.length===2){
- const clips=["./assets/videos/homes.mp4","./assets/videos/interior.mp4","./assets/videos/tropical.mp4","./assets/videos/farmhouse.mp4","./assets/videos/hotel.mp4"];
- const failed=new Set();
- let active=0,clipIndex=0,switching=false,waitingForNext=false;
- players.forEach(player=>{
-  player.muted=true;
-  player.defaultMuted=true;
-  player.playsInline=true;
-  player.preload="auto";
-  player.setAttribute("muted","");
-  player.setAttribute("playsinline","");
- });
- const prepare=(player,index)=>{
-  if(failed.has(index)) return;
-  player.pause();
-  player.classList.remove("is-active");
-  player.src=clips[index];
-  player.load();
-  player.playbackRate=1.38;
- };
- const nextClipIndex=()=>{
-  for(let step=1;step<=clips.length;step++){
-   const candidate=(clipIndex+step)%clips.length;
-   if(!failed.has(candidate)) return candidate;
-  }
-  return clipIndex;
- };
- const warmNext=()=>{
-  const next=players[1-active];
-  const index=nextClipIndex();
-  if(!failed.has(index)&&next.dataset.clip!==String(index)){
-   next.dataset.clip=String(index);
-   prepare(next,index);
-  }
- };
- const beginTransition=()=>{
-  if(switching) return;
-  const next=players[1-active];
-  const index=nextClipIndex();
-  if(failed.has(index)){clipIndex=index;warmNext();return;}
-  if(next.readyState<3){
-   if(!waitingForNext){
-    waitingForNext=true;
-    next.addEventListener("canplay",()=>{
-     waitingForNext=false;
-     beginTransition();
-    },{once:true});
-   }
-   return;
-  }
-  switching=true;
-  next.playbackRate=1.38;
-  next.play().then(()=>{
-   next.classList.add("is-active");
-   const previous=players[active];
-   previous.classList.remove("is-active");
-   window.setTimeout(()=>{
-    previous.pause();
-    active=1-active;
-    clipIndex=index;
-    switching=false;
-    warmNext();
-   },1200);
-  }).catch(()=>{
-   switching=false;
-   next.addEventListener("canplay",beginTransition,{once:true});
-  });
- };
+if(players.length!==2) return;
+const clips=["./assets/videos/homes.mp4","./assets/videos/interior.mp4","./assets/videos/tropical.mp4","./assets/videos/farmhouse.mp4","./assets/videos/hotel.mp4"];
+const failed=new Set();
+let active=0,clipIndex=0,switching=false,started=false;
+const RATE=1.45;
+players.forEach(player=>{
+ player.muted=true;
+ player.defaultMuted=true;
+ player.playsInline=true;
+ player.preload="auto";
+ player.setAttribute("muted","");
+ player.setAttribute("playsinline","");
+ player.addEventListener("play",()=>{player.playbackRate=RATE;});
+});
+function nextIndex(){
+ for(let n=1;n<=clips.length;n++){
+  const i=(clipIndex+n)%clips.length;
+  if(!failed.has(i)) return i;
+ }
+ return -1;
+}
+function loadClip(player,index){
+ if(index<0||failed.has(index)) return;
+ player.pause();
+ player.classList.remove("is-active");
+ player.dataset.clip=String(index);
+ player.src=clips[index];
+ player.load();
+}
+function warmNext(){
+ const next=players[1-active],i=nextIndex();
+ if(i>=0&&next.dataset.clip!==String(i)) loadClip(next,i);
+}
+function startFirst(){
+ if(started||players[0].readyState<2) return;
+ started=true;
  const first=players[0];
- first.dataset.clip="0";
- first.src=clips[0];
- first.load();
- first.addEventListener("canplay",()=>{
-  first.playbackRate=1.38;
-  first.play().then(()=>{
-   first.classList.add("is-active");
-   warmNext();
-  }).catch(()=>{});
- },{once:true});
- players.forEach(player=>{
-  player.addEventListener("play",()=>{player.playbackRate=1.38;});
-  // Wait for the current clip to finish completely before switching.
-  player.addEventListener("ended",beginTransition);
-  player.addEventListener("error",()=>{
-   const index=clips.findIndex(src=>player.currentSrc.includes(src.split("/").pop()));
-   if(index>=0) failed.add(index);
-   if(player===players[1-active]){
-    player.dataset.clip="";
-    clipIndex=index>=0?index:clipIndex;
-    warmNext();
-   }else if(player===players[active]&&failed.size<clips.length){
-    beginTransition();
-   }
-  });
- });
- document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden){
-   const current=players[active];
-   if(current.paused) current.play().catch(()=>{});
-  }
+ first.playbackRate=RATE;
+ first.play().then(()=>{
+  first.classList.add("is-active");
+  warmNext();
+ }).catch(()=>{
+  // If autoplay is restricted, keep the poster visible rather than a blank hero.
+  first.classList.add("is-active");
  });
 }
-})();
+function transition(){
+ if(switching) return;
+ const next=players[1-active],i=nextIndex();
+ if(i<0) return;
+ if(next.dataset.clip!==String(i)) loadClip(next,i);
+ if(next.readyState<2){
+  next.addEventListener("canplay",transition,{once:true});
+  next.addEventListener("error",()=>{failed.add(i);next.dataset.clip="";warmNext();},{once:true});
+  return;
+ }
+ switching=true;
+ next.playbackRate=RATE;
+ next.play().then(()=>{
+  next.classList.add("is-active");
+  const previous=players[active];
+  previous.classList.remove("is-active");
+  window.setTimeout(()=>{
+   previous.pause();
+   active=1-active;
+   clipIndex=i;
+   switching=false;
+   warmNext();
+  },1100);
+ }).catch(()=>{
+  switching=false;
+  failed.add(i);
+  next.dataset.clip="";
+  warmNext();
+ });
+}
+players.forEach((player,index)=>{
+ player.addEventListener("ended",transition);
+ player.addEventListener("error",()=>{
+  const i=clips.findIndex(src=>player.currentSrc.includes(src.split("/").pop()));
+  if(i>=0) failed.add(i);
+  player.dataset.clip="";
+  if(index===active) transition(); else warmNext();
+ });
+});
+const first=players[0];
+first.addEventListener("loadeddata",startFirst);
+first.addEventListener("canplay",startFirst);
+loadClip(first,0);
+if(first.readyState>=2) startFirst();
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){
+  const current=players[active];
+  if(current.paused) current.play().catch(()=>{});
+ }
+});
+})();;
 let mode="buy",filter="all",intent="property";
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const cards=$$(".listing[data-type]");
