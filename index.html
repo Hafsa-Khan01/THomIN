@@ -384,7 +384,7 @@ if(players.length===2){
   player.classList.remove("is-active");
   player.src=clips[index];
   player.load();
-  player.playbackRate=1.08;
+  player.playbackRate=1.38;
  };
  const nextClipIndex=()=>{
   for(let step=1;step<=clips.length;step++){
@@ -417,7 +417,7 @@ if(players.length===2){
    return;
   }
   switching=true;
-  next.playbackRate=1.08;
+  next.playbackRate=1.38;
   next.play().then(()=>{
    next.classList.add("is-active");
    const previous=players[active];
@@ -439,14 +439,14 @@ if(players.length===2){
  first.src=clips[0];
  first.load();
  first.addEventListener("canplay",()=>{
-  first.playbackRate=1.08;
+  first.playbackRate=1.38;
   first.play().then(()=>{
    first.classList.add("is-active");
    warmNext();
   }).catch(()=>{});
  },{once:true});
  players.forEach(player=>{
-  player.addEventListener("play",()=>{player.playbackRate=1.08;});
+  player.addEventListener("play",()=>{player.playbackRate=1.38;});
   // Wait for the current clip to finish completely before switching.
   player.addEventListener("ended",beginTransition);
   player.addEventListener("error",()=>{
